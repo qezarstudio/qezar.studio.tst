@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QeZar 3D Studio – Site celular</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700;800;900&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0a0a0a}
+a{color:#f2f1ee;text-decoration:none}a:hover{color:#b9b7b1}
+</style>
+</helmet>
+<div style="position: relative; width: 100%; max-width: 480px; margin: 0 auto; background: #0a0a0a; color: #f2f1ee; font-family: 'Archivo', Helvetica, sans-serif; overflow: hidden">
+
+  <!-- CABEÇALHO -->
+  <header style="position: absolute; top: 0; left: 20px; right: 20px; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 14px 0; border-bottom: 1px solid rgba(242,241,238,0.25); color: #f2f1ee">
+    <a href="#inicio" style="display: flex; align-items: flex-end; gap: 10px; color: #f2f1ee; white-space: nowrap">
+      <img src="./img/logo.webp" alt="QeZar" style="display: block; height: 64px; width: auto; margin: -24px -15px -24px -11px; filter: invert(1)">
+      <span style="position: relative; top: -8px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; line-height: 1; letter-spacing: 0.08em; text-transform: uppercase">3D Studio</span>
+    </a>
+    <div style="display: flex; align-items: center; gap: 10px">
+      <button style="cursor: pointer; border: 0; background: none; padding: 12px 0; display: flex; align-items: center; gap: 6px; color: #f2f1ee; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase" aria-label="Idioma"><span>PT</span><span style="font-size: 8px">▾</span></button>
+      <a href="#contato" style="display: inline-flex; align-items: center; justify-content: center; padding: 8px 10px; border: 1px solid #f2f1ee; color: #f2f1ee; white-space: nowrap; font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase">Contato</a>
+      <button onClick="{{ openMenu }}" aria-label="Menu" style="cursor: pointer; border: 0; background: none; padding: 0; width: 44px; height: 44px">
+        <span style="display: flex; flex-direction: column; justify-content: center; gap: 5px; width: 22px; margin: 0 auto"><span style="display: block; height: 1.5px; background: #f2f1ee"></span><span style="display: block; height: 1.5px; background: #f2f1ee"></span><span style="display: block; height: 1.5px; background: #f2f1ee"></span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MENU -->
+  <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position: fixed; top: 0; left: 0; width: 100%; height: 100svh; z-index: 20; box-sizing: border-box; padding: 24px 20px 32px; background: rgba(10,10,10,0.82); backdrop-filter: blur(24px); display: flex; flex-direction: column; justify-content: space-between; color: #f2f1ee">
+      <div style="display: flex; justify-content: flex-end; margin-top: -10px">
+        <button onClick="{{ closeMenu }}" aria-label="Fechar" style="cursor: pointer; border: 0; background: none; padding: 0; width: 44px; height: 44px; position: relative"><span style="position: absolute; left: 11px; top: 21px; width: 22px; height: 1.5px; background: #f2f1ee; transform: rotate(45deg)"></span><span style="position: absolute; left: 11px; top: 21px; width: 22px; height: 1.5px; background: #f2f1ee; transform: rotate(-45deg)"></span></button>
+      </div>
+      <nav style="display: flex; flex-direction: column; gap: 14px; font-weight: 800; font-size: 44px; line-height: 0.95; letter-spacing: -0.045em; text-transform: uppercase">
+        <a href="#estudio" style="color: #f2f1ee">Estúdio</a>
+        <a href="#projetos" style="color: #f2f1ee">Projetos</a>
+        <a href="https://www.behance.net/qzarstudio" target="_blank" rel="noopener" style="color: #f2f1ee">Behance</a>
+        <a href="#contato" style="color: #f2f1ee">Contato</a>
+      </nav>
+      <div style="display: flex; flex-direction: column; gap: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 12px">
+        <a href="mailto:cesar.qezarstudio@gmail.com" style="color: #f2f1ee">cesar.qezarstudio@gmail.com</a>
+        <a href="https://wa.me/5513988295698" target="_blank" rel="noopener" style="color: #f2f1ee">+55 (13) 98829-5698</a>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- 01 ABERTURA -->
+  <section id="inicio" style="position: relative; height: 844px; overflow: hidden; background: #0a0a0a">
+    <img src="./img/abertura.jpg" alt="Residência Blueinc, Padovani Arquitetos — visualização 3D fotorrealista" style="position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%">
+    <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,10,0.6) 0%, rgba(10,10,10,0.4) 55%, rgba(10,10,10,0.1) 72%, rgba(10,10,10,0.6) 100%)"></div>
+    <h1 style="position: absolute; left: 20px; right: 20px; top: 92px; margin: 0; font-weight: 800; font-size: 53px; line-height: 0.9; letter-spacing: -0.045em; text-transform: uppercase; color: #f2f1ee; text-shadow: 0 1px 14px rgba(0,0,0,0.45)"><span style="display: block">O futuro, revelado</span><span style="display: block; text-align: right">em cada detalhe.</span></h1>
+    <div style="position: absolute; left: 20px; right: 20px; top: 307px; max-width: 400px; display: flex; flex-direction: column; gap: 28px">
+      <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 14px; line-height: 1.65; color: #e4e2dd; text-shadow: 0 1px 14px rgba(0,0,0,0.45)">Imagens de arquitetura com o rigor da fotografia e a emoção do cinema. Para projetos que merecem ser vistos antes de existir.</p>
+      <div><a href="#projetos" style="display: inline-flex; align-items: center; justify-content: center; padding: 14px 26px; border: 1px solid #f2f1ee; color: #f2f1ee; white-space: nowrap; font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase">Ver projetos</a></div>
+    </div>
+    <div style="position: absolute; left: 20px; right: 20px; bottom: 88px; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: #f2f1ee">
+      <span>Residência Blueinc — Padovani Arquitetos</span>
+      <a href="#estudio" style="display: inline-flex; align-items: center; justify-content: center; padding: 14px 26px; border: 1px solid #f2f1ee; color: #f2f1ee; white-space: nowrap; font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase">Conhecer o estúdio</a>
+    </div>
+  </section>
+
+  <!-- 02 ESTÚDIO -->
+  <section id="estudio" style="position: relative; height: 844px; overflow: hidden; background: #eeeeec; color: #0a0a0a">
+    <img src="./img/estudio.jpg" alt="César Miguel, fundador da QeZar 3D Studio" style="position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%">
+    <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(238,238,236,0.35) 0%, rgba(238,238,236,0) 18%, rgba(238,238,236,0) 72%, rgba(238,238,236,0.7) 100%)"></div>
+    <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(238,238,236,0) 52%, rgba(238,238,236,0.72) 76%, rgba(238,238,236,0.92) 100%)"></div>
+    <h2 style="position: absolute; left: 20px; right: 20px; top: 92px; margin: 0; font-weight: 800; font-size: 39px; line-height: 0.9; letter-spacing: -0.045em; text-transform: uppercase; color: #0a0a0a"><span style="display: block">Cada imagem,</span><span style="display: block; text-align: right">uma história.</span></h2>
+    <div style="position: absolute; left: 20px; right: 20px; bottom: 72px">
+      <p style="margin: 0 0 36px; max-width: 400px; font-family: 'IBM Plex Mono', monospace; font-size: 14px; line-height: 1.65; color: #2e2d2b">Antes da primeira pedra, existe uma atmosfera a ser revelada. César Miguel fundou a QeZar 3D Studio para traduzir projetos em espaços que já parecem habitados, onde a luz, a matéria e o silêncio são pensados com a mesma precisão da arquitetura.</p>
+      <div><a href="#projetos" style="display: inline-flex; align-items: center; justify-content: center; padding: 14px 26px; border: 1px solid #0a0a0a; color: #0a0a0a; white-space: nowrap; font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase">Ver projetos</a></div>
+    </div>
+    <p style="position: absolute; right: 20px; bottom: 28px; margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 10px; line-height: 1.6; letter-spacing: 0.08em; text-transform: uppercase; color: #2e2d2b">César Miguel — Fundador e diretor de arte</p>
+  </section>
+
+  <!-- 03 PROJETOS -->
+  <section id="projetos" style="position: relative; height: 760px; overflow: hidden; background: #151515; color: #f2f1ee">
+    <sc-if value="{{ p1 }}" hint-placeholder-val="{{ true }}">
+      <img src="./img/p1-capa.jpg" alt="Casa Nogueira" style="position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover">
+    </sc-if>
+    <sc-if value="{{ p2 }}" hint-placeholder-val="{{ false }}">
+      <img src="./img/p2-capa.jpg" alt="AP. Aurora" style="position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover">
+    </sc-if>
+    <sc-if value="{{ p3 }}" hint-placeholder-val="{{ false }}">
+      <img src="./img/p3-capa.jpg" alt="AP. Dunas" style="position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover">
+    </sc-if>
+    <sc-if value="{{ p4 }}" hint-placeholder-val="{{ false }}">
+      <img src="./img/p4-capa.jpg" alt="Residência Blueinc" style="position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover">
+    </sc-if>
+    <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 220px; background: linear-gradient(180deg, rgba(10,10,10,0) 0%, rgba(10,10,10,0.65) 100%)"></div>
+
+    <button onClick="{{ prev }}" aria-label="Projeto anterior" style="position: absolute; left: 4px; top: 50%; transform: translateY(-50%); width: 64px; height: 96px; border: 0; background: none; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center"><span style="display: block; width: 22px; height: 22px; border-left: 1.5px solid #f2f1ee; border-top: 1.5px solid #f2f1ee; transform: rotate(-45deg)"></span></button>
+    <button onClick="{{ next }}" aria-label="Próximo projeto" style="position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 64px; height: 96px; border: 0; background: none; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center"><span style="display: block; width: 22px; height: 22px; border-left: 1.5px solid #f2f1ee; border-top: 1.5px solid #f2f1ee; transform: rotate(135deg)"></span></button>
+
+    <div style="position: absolute; left: 20px; right: 20px; bottom: 36px; display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: end; gap: 16px">
+      <span style="font-weight: 800; font-size: 28px; line-height: 0.9; letter-spacing: -0.045em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">
+        <sc-if value="{{ p1 }}" hint-placeholder-val="{{ true }}">Casa Nogueira</sc-if>
+        <sc-if value="{{ p2 }}" hint-placeholder-val="{{ false }}">AP. Aurora</sc-if>
+        <sc-if value="{{ p3 }}" hint-placeholder-val="{{ false }}">AP. Dunas</sc-if>
+        <sc-if value="{{ p4 }}" hint-placeholder-val="{{ false }}">Residência Blueinc</sc-if>
+      </span>
+      <div style="display: flex; align-items: center; gap: 20px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase">
+        <button onClick="{{ openDetail }}" style="border: 0; background: none; padding: 6px 0; cursor: pointer; color: #f2f1ee; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase">+ Informações</button>
+        <span>{{ counter }}</span>
+      </div>
+    </div>
+
+    <!-- Painel de informações -->
+    <sc-if value="{{ detail }}" hint-placeholder-val="{{ false }}">
+      <aside style="position: absolute; inset: 0; z-index: 4; box-sizing: border-box; padding: 24px 20px 28px; background: rgba(10,10,10,0.92); backdrop-filter: blur(14px); color: #f2f1ee; display: flex; flex-direction: column; gap: 28px; overflow: auto">
+        <button onClick="{{ closeDetail }}" aria-label="Fechar" style="align-self: flex-end; flex: none; width: 44px; height: 44px; margin: -14px -14px -44px 0; border: 0; background: none; padding: 0; cursor: pointer; position: relative"><span style="position: absolute; left: 11px; top: 21px; width: 22px; height: 1.5px; background: #f2f1ee; transform: rotate(45deg)"></span><span style="position: absolute; left: 11px; top: 21px; width: 22px; height: 1.5px; background: #f2f1ee; transform: rotate(-45deg)"></span></button>
+
+        <sc-if value="{{ p1 }}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; flex-direction: column; gap: 28px">
+            <h3 style="margin: 0; font-weight: 800; font-size: 32px; line-height: 0.92; letter-spacing: -0.045em; text-transform: uppercase">Casa Nogueira</h3>
+            <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; line-height: 1.75; color: #dcdad5">A integração entre estar e jantar combina a nobreza da madeira, a leveza das formas orgânicas e a presença marcante do cobogó, que adiciona textura e permeabilidade visual ao ambiente. A luz natural valoriza a paleta neutra e os materiais, criando uma atmosfera sofisticada, acolhedora e atemporal.</p>
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px">
+              <img src="./img/p1-g1.jpg" alt="Casa Nogueira — imagem 1" style="grid-column: span 2; display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover">
+              <img src="./img/p1-g2.jpg" alt="Casa Nogueira — imagem 2" style="display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover">
+              <img src="./img/p1-g3.jpg" alt="Casa Nogueira — imagem 3" style="display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover">
+              <img src="./img/p1-g4.jpg" alt="Casa Nogueira — imagem 4" style="grid-column: span 2; display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover">
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ p2 }}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-direction: column; gap: 28px">
+            <h3 style="margin: 0; font-weight: 800; font-size: 32px; line-height: 0.92; letter-spacing: -0.045em; text-transform: uppercase">AP. Aurora</h3>
+            <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; line-height: 1.75; color: #dcdad5">O ambiente valoriza a conexão entre interior e paisagem, com amplas aberturas voltadas para o mar. A madeira natural, os tons neutros e o mobiliário de desenho atemporal compõem uma atmosfera sofisticada, onde a luz natural assume protagonismo.</p>
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px">
+              <img src="./img/p2-g1.jpg" alt="AP. Aurora — imagem 1" style="grid-column: span 2; display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover">
+              <img src="./img/p2-g2.jpg" alt="AP. Aurora — imagem 2" style="display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover">
+              <img src="./img/p2-g3.jpg" alt="AP. Aurora — imagem 3" style="display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover">
+              <img src="./img/p2-g4.jpg" alt="AP. Aurora — imagem 4" style="grid-column: span 2; display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover">
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ p3 }}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-direction: column; gap: 28px">
+            <h3 style="margin: 0; font-weight: 800; font-size: 32px; line-height: 0.92; letter-spacing: -0.045em; text-transform: uppercase">AP. Dunas</h3>
+            <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; line-height: 1.75; color: #dcdad5">A integração entre estar e jantar combina madeira natural, texturas delicadas e tons neutros em uma composição atemporal. A iluminação indireta valoriza os materiais e reforça a atmosfera intimista, traduzindo uma estética contemporânea e sofisticada.</p>
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px">
+              <img src="./img/p3-g1.jpg" alt="AP. Dunas — imagem 1" style="grid-column: span 2; display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover">
+              <img src="./img/p3-g2.jpg" alt="AP. Dunas — imagem 2" style="grid-column: span 2; display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover">
+              <img src="./img/p3-g3.jpg" alt="AP. Dunas — imagem 3" style="grid-column: span 2; display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover">
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ p4 }}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-direction: column; gap: 28px">
+            <h3 style="margin: 0; font-weight: 800; font-size: 32px; line-height: 0.92; letter-spacing: -0.045em; text-transform: uppercase">Residência Blueinc</h3>
+            <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; line-height: 1.75; color: #dcdad5">Estudo arquitetônico desenvolvido por Padovani Arquitetos, com uma proposta contemporânea que explora a integração entre arquitetura, paisagismo e lazer. A composição reúne volumes suspensos, madeira natural, pedra e amplas áreas de convivência conectadas à piscina.</p>
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px">
+              <img src="./img/p4-g1.jpg" alt="Residência Blueinc — imagem 1" style="grid-column: span 2; display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover">
+              <img src="./img/p4-g2.jpg" alt="Residência Blueinc — imagem 2" style="display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover">
+              <img src="./img/p4-g3.jpg" alt="Residência Blueinc — imagem 3" style="display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover">
+              <img src="./img/p4-g4.jpg" alt="Residência Blueinc — imagem 4" style="grid-column: span 2; display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover">
+              <img src="./img/p4-g5.jpg" alt="Residência Blueinc — imagem 5" style="grid-column: span 2; display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover">
+            </div>
+          </div>
+        </sc-if>
+      </aside>
+    </sc-if>
+  </section>
+
+  <!-- 04 MAIS PROJETOS -->
+  <section style="position: relative; height: 300px; overflow: hidden; background: #0a0a0a">
+    <div style="position: absolute; left: 0; right: 0; top: -50%; height: 200%; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 4px; filter: blur(6px) brightness(0.55); transform: scale(1.04)">
+      <img src="./img/p1-capa.jpg" alt="" aria-hidden="true" style="display: block; width: 100%; height: 100%; object-fit: cover">
+      <img src="./img/p2-capa.jpg" alt="" aria-hidden="true" style="display: block; width: 100%; height: 100%; object-fit: cover">
+      <img src="./img/p3-capa.jpg" alt="" aria-hidden="true" style="display: block; width: 100%; height: 100%; object-fit: cover">
+      <img src="./img/p4-capa.jpg" alt="" aria-hidden="true" style="display: block; width: 100%; height: 100%; object-fit: cover">
+    </div>
+    <div style="position: absolute; inset: 0; background: linear-gradient(180deg, #0a0a0a 0%, rgba(10,10,10,0.35) 55%, rgba(10,10,10,0) 100%)"></div>
+    <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center">
+      <a href="https://www.behance.net/qzarstudio" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 14px; padding: 16px 30px; border: 1px solid #f2f1ee; color: #f2f1ee; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; background: rgba(10,10,10,0.25); backdrop-filter: blur(8px)">Ver mais projetos</a>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <footer id="contato" style="padding: 72px 20px 28px; border-top: 1px solid #222; display: flex; flex-direction: column; gap: 32px">
+    <h2 style="margin: 0; padding-bottom: 40px; border-bottom: 1px solid #2a2a2a; font-weight: 800; font-size: 32px; line-height: 0.9; letter-spacing: -0.05em; text-transform: uppercase; color: #f2f1ee"><span style="display: block">Seu projeto merece</span><span style="display: block; text-align: right">ser visto antes.</span></h2>
+    <div style="display: flex; flex-direction: column; gap: 14px">
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; line-height: 14px; letter-spacing: 0.06em; text-transform: uppercase; color: #8f8d88">E-mail</span>
+      <a href="mailto:cesar.qezarstudio@gmail.com" style="font-weight: 800; font-size: 22px; line-height: 1; letter-spacing: -0.05em; white-space: nowrap; color: #f2f1ee">cesar.qezarstudio@gmail.com</a>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 14px">
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; line-height: 14px; letter-spacing: 0.06em; text-transform: uppercase; color: #8f8d88">Telefone</span>
+      <a href="https://wa.me/5513988295698" target="_blank" rel="noopener" style="font-size: 18px; line-height: 1; color: #f2f1ee">+55 (13) 98829-5698</a>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 14px">
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; line-height: 14px; letter-spacing: 0.06em; text-transform: uppercase; color: #8f8d88">Redes</span>
+      <div style="display: flex; gap: 24px; font-size: 18px; line-height: 1">
+        <a href="https://www.instagram.com/qezar.studio" target="_blank" rel="noopener" style="color: #f2f1ee">Instagram</a>
+        <a href="https://www.linkedin.com/in/qezarstudio" target="_blank" rel="noopener" style="color: #f2f1ee">LinkedIn</a>
+        <a href="https://www.behance.net/qzarstudio" target="_blank" rel="noopener" style="color: #f2f1ee">Behance</a>
+      </div>
+    </div>
+    <div style="margin: 8px -20px 0; padding: 20px 20px 0; border-top: 1px solid #2a2a2a; display: flex; flex-direction: column; align-items: flex-start; gap: 24px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: #8f8d88">
+      <span style="display: flex; align-items: center; gap: 10px; white-space: nowrap"><span>© 2026</span><img src="./img/logo.webp" alt="QeZar" style="display: block; height: 72px; width: auto; margin: -24px -14px -24px -10px; filter: invert(1)"><span>3D Studio</span></span>
+      <nav style="display: flex; flex-wrap: wrap; gap: 20px">
+        <a href="#estudio" style="color: #f2f1ee">Estúdio</a>
+        <a href="#projetos" style="color: #f2f1ee">Projetos</a>
+        <a href="https://wa.me/5513988295698" target="_blank" rel="noopener" style="color: #f2f1ee">Agendar conversa</a>
+      </nav>
+      <a href="#inicio" style="display: inline-flex; align-items: center; justify-content: center; padding: 11px 20px; border: 1px solid #f2f1ee; color: #f2f1ee; white-space: nowrap">Voltar ao topo</a>
+    </div>
+  </footer>
+  <nav aria-label="Versão do site" style="position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 30; display: flex; border: 1px solid #f2f1ee; background: rgba(10,10,10,0.6); backdrop-filter: blur(10px); font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap">
+    <a href="index.html" style="padding: 12px 18px; color: #f2f1ee">Site PC</a>
+    <a href="celular.html" aria-current="page" style="padding: 12px 18px; background: #f2f1ee; color: #0a0a0a">Site celular</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":3460}}'>
+class Component extends DCLogic {
+  state = { pi: 0, detail: false, menu: false };
+  renderVals() {
+    const n = 4, pi = this.state.pi;
+    const go = d => () => this.setState({ pi: ((pi + d) % n + n) % n, detail: false });
+    return {
+      p1: pi === 0, p2: pi === 1, p3: pi === 2, p4: pi === 3,
+      counter: '0' + (pi + 1) + ' / 04',
+      prev: go(-1), next: go(1),
+      detail: this.state.detail,
+      openDetail: () => this.setState({ detail: true }),
+      closeDetail: () => this.setState({ detail: false }),
+      menuOpen: this.state.menu,
+      openMenu: () => this.setState({ menu: true }),
+      closeMenu: () => this.setState({ menu: false })
+    };
+  }
+}
+</script>
+</body>
+</html>
