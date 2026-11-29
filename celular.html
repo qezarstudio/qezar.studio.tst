@@ -12,7 +12,7 @@
 <style>
 :root{--dk:#0a0a0a;--lt:#f2f1ee;--lg:#eeeeec;--sx:20px}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--dk);color:var(--lt);-webkit-text-size-adjust:100%}
+html,body{margin:0;background:var(--lg);color:var(--dk);-webkit-text-size-adjust:100%}
 body{font-family:'Archivo',Helvetica,sans-serif;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
@@ -22,15 +22,10 @@ img{display:block;max-width:100%}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:14px 26px;border:1px solid currentColor;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
 .chev{display:inline-block;width:12px;height:12px;border-left:1.5px solid currentColor;border-top:1.5px solid currentColor;transform:rotate(135deg)}
 .chev.l{transform:rotate(-45deg)}
-.hdr{position:fixed;top:0;left:0;right:0;z-index:30;padding:calc(8px + env(safe-area-inset-top)) var(--sx) 8px;display:flex;align-items:center;justify-content:space-between;color:var(--lt);background:transparent;transition:color .4s,background .4s}
-.hdr::after{content:"";position:absolute;left:var(--sx);right:var(--sx);bottom:0;height:1px;background:rgba(242,241,238,.25);transition:background .4s}
-.hdr.solid{background:rgba(10,10,10,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.hdr.ink{color:var(--dk)}
-.hdr.ink.solid{background:rgba(238,238,236,.86)}
-.hdr.ink::after{background:rgba(10,10,10,.18)}
+.hdr{position:fixed;top:0;left:0;right:0;z-index:30;padding:calc(8px + env(safe-area-inset-top)) var(--sx) 8px;display:flex;align-items:center;justify-content:space-between;color:var(--dk);background:rgba(238,238,236,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.hdr::after{content:"";position:absolute;left:var(--sx);right:var(--sx);bottom:0;height:1px;background:rgba(10,10,10,.14)}
 .logo{display:flex;align-items:flex-end;gap:8px}
-.logo img{height:60px;width:auto;margin:-22px -14px -22px -10px;filter:invert(1);transition:filter .4s}
-.hdr.ink .logo img{filter:none}
+.logo img{height:60px;width:auto;margin:-22px -14px -22px -10px}
 .logo span{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.08em;text-transform:uppercase;position:relative;top:-7px}
 .hr{display:flex;align-items:center;gap:4px}
 .lang{position:relative}
@@ -41,43 +36,44 @@ img{display:block;max-width:100%}
 .burger{width:44px;height:44px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px}
 .burger i{display:block;width:22px;height:1.5px;background:currentColor}
 section{position:relative}
-#inicio{height:100svh;min-height:600px;overflow:hidden;background:var(--dk)}
-#inicio .ph{position:absolute;inset:0}
-#inicio .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
-#inicio .ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.62) 0%,rgba(10,10,10,.38) 48%,rgba(10,10,10,.1) 68%,rgba(10,10,10,.62) 100%)}
-#inicio .tx{position:absolute;left:var(--sx);right:var(--sx);top:calc(96px + env(safe-area-inset-top));text-shadow:0 1px 14px rgba(0,0,0,.4)}
-#inicio h1{font-size:clamp(58px,18.5vw,86px)}
-#inicio .sub{margin:20px 0 24px;max-width:300px;font-family:'IBM Plex Mono',monospace;font-size:13px;line-height:1.65;color:#e4e2dd}
-#inicio .bt{position:absolute;left:var(--sx);right:var(--sx);bottom:calc(26px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:flex-start;gap:14px}
-#estudio{background:var(--lg);color:var(--dk);padding:96px var(--sx) 36px}
-#estudio h2{font-size:clamp(50px,15.5vw,72px)}
-#estudio p{margin:20px 0 22px;font-family:'IBM Plex Mono',monospace;font-size:13px;line-height:1.7;color:#2e2d2b}
-#estudio .ph2{margin-top:30px;height:min(118vw,520px);overflow:hidden}
-#estudio .ph2 img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
-#estudio .cap{margin-top:10px;font-size:10px;color:#2e2d2b;opacity:.8}
-#projetos{background:var(--dk);padding:96px var(--sx) 30px}
+#inicio{height:100svh;min-height:600px;overflow:hidden;padding:96px var(--sx) 0}
+#inicio .ph{position:absolute;right:0;top:150px;bottom:0;width:66%;overflow:hidden}
+#inicio .ph img{width:100%;height:100%;object-fit:cover;object-position:46% 50%}
+#inicio .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(238,238,236,.55) 0%,rgba(238,238,236,0) 38%),linear-gradient(180deg,rgba(238,238,236,0) 70%,rgba(10,10,10,.35) 100%)}
+#inicio h1{position:relative;z-index:2;font-size:clamp(58px,18.5vw,86px)}
+#inicio .sub{position:relative;z-index:2;margin:20px 0 0;max-width:calc(34% - 6px);font-family:'IBM Plex Mono',monospace;font-size:11px;line-height:1.55;letter-spacing:.04em;text-transform:uppercase;color:#2e2d2b}
+#inicio .btn{position:relative;z-index:2;margin-top:22px;background:var(--dk);color:var(--lt);border-color:var(--dk)}
+#inicio .since{position:absolute;right:var(--sx);bottom:calc(26px + env(safe-area-inset-bottom));z-index:2;color:var(--lt);text-align:right;line-height:1.6;font-size:10px}
+#estudio{min-height:100svh;height:100svh;display:flex;flex-direction:column;padding:calc(84px + env(safe-area-inset-top)) var(--sx) calc(20px + env(safe-area-inset-bottom))}
+#estudio h2{font-size:clamp(40px,12.2vw,60px);flex:none}
+#estudio p{margin:14px 0 14px;font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:1.6;color:#2e2d2b;flex:none}
+#estudio .btn{align-self:flex-start;flex:none}
+#estudio .ph2{margin-top:16px;flex:1 1 auto;min-height:140px;overflow:hidden}
+#estudio .ph2 img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+#estudio .cap{margin-top:8px;font-size:10px;color:#2e2d2b;opacity:.8;flex:none}
+#projetos{padding:84px var(--sx) 30px}
 .card{display:block;width:100%;text-align:left;margin:0 0 30px}
-.card .im{aspect-ratio:16/10;overflow:hidden;background:#151515}
+.card .im{aspect-ratio:16/10;overflow:hidden;background:#d9d8d4}
 .card .im img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .card:active .im img{transform:scale(1.03)}
 .card .row{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:12px}
 .card h3{margin:0;font-size:24px;font-weight:800;font-stretch:80%;text-transform:uppercase;line-height:.95}
 .card .go{flex:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center}
 .card .go .chev{width:14px;height:14px}
-#projetos .more{display:flex;justify-content:center;padding:8px 0 6px}
-#contato{background:var(--dk);border-top:1px solid #222;padding:72px var(--sx) 28px}
-#contato h2{font-size:clamp(46px,14vw,66px);padding-bottom:36px;border-bottom:1px solid #2a2a2a;margin-bottom:28px}
-.ci{display:flex;flex-direction:column;gap:12px;margin-bottom:30px}
-.ci .k{font-size:11px;color:#8f8d88}
-.ci a{min-height:44px;display:flex;align-items:center}
-.ci .em{font-size:21px;font-weight:800;letter-spacing:-.03em}
-.ci .ph{font-size:18px}
-.ci .so{display:flex;gap:22px;font-size:17px}
-footer{margin-top:10px;padding:22px 0 calc(4px + env(safe-area-inset-bottom));border-top:1px solid #2a2a2a;display:flex;flex-direction:column;align-items:flex-start;gap:20px;color:#8f8d88}
-footer .fl{display:flex;align-items:center;gap:10px}
-footer .fl img{height:72px;width:auto;margin:-24px -14px -24px -10px;filter:invert(1)}
-footer nav{display:flex;flex-wrap:wrap;gap:4px 20px}
-footer nav a{color:var(--lt);min-height:40px;display:flex;align-items:center}
+#projetos .more{display:flex;width:100%;height:52px;margin:4px 0 6px}
+#contato{padding:72px var(--sx) 0}
+#contato h2{font-size:clamp(46px,14vw,66px)}
+#contato p{margin:18px 0 22px;font-size:14px;line-height:1.6;color:#2e2d2b}
+.ct{list-style:none;margin:0 0 24px;padding:0;display:flex;flex-direction:column;gap:4px}
+.ct a{display:flex;align-items:center;gap:14px;min-height:44px;font-size:15px}
+.ct svg{width:18px;height:18px;flex:none}
+#contato .ag{background:var(--dk);color:var(--lt);border-color:var(--dk)}
+footer{margin-top:40px;padding:44px 0 calc(28px + env(safe-area-inset-bottom));border-top:1px solid rgba(10,10,10,.14);text-align:center}
+footer .fl img{height:112px;width:auto;margin:-30px auto -34px}
+footer .soc{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;margin:22px 0 14px}
+footer .soc a{display:inline-flex;align-items:center;min-height:44px}
+footer small{display:block;color:#6f6d68;font-size:10px}
+footer .top{margin-top:26px}
 .menu{position:fixed;inset:0;z-index:50;background:rgba(10,10,10,.6);backdrop-filter:blur(24px) saturate(1.1);-webkit-backdrop-filter:blur(24px) saturate(1.1);color:var(--lt);display:flex;flex-direction:column;justify-content:space-between;padding:calc(14px + env(safe-area-inset-top)) var(--sx) calc(30px + env(safe-area-inset-bottom));visibility:hidden;opacity:0;transition:opacity .45s ease,visibility .45s}
 .menu.open{visibility:visible;opacity:1}
 .menu .top{display:flex;justify-content:flex-end}
@@ -90,16 +86,16 @@ footer nav a{color:var(--lt);min-height:40px;display:flex;align-items:center}
 .menu.open nav a:nth-child(2){transition-delay:.06s}.menu.open nav a:nth-child(3){transition-delay:.12s}.menu.open nav a:nth-child(4){transition-delay:.18s}
 .menu .bot{display:flex;flex-direction:column;gap:4px;font-family:'IBM Plex Mono',monospace;font-size:12px}
 .menu .bot a{min-height:36px;display:flex;align-items:center}
-.det{position:fixed;inset:0;z-index:60;background:rgba(10,10,10,.97);overflow-y:auto;overscroll-behavior:contain;transform:translateY(100%);transition:transform .6s cubic-bezier(.7,0,.2,1)}
+.det{position:fixed;inset:0;z-index:60;background:var(--lg);color:var(--dk);overflow-y:auto;overscroll-behavior:contain;transform:translateY(100%);transition:transform .6s cubic-bezier(.7,0,.2,1)}
 .det.open{transform:none}
-.det .dh{position:sticky;top:0;z-index:2;display:flex;justify-content:flex-end;padding:calc(8px + env(safe-area-inset-top)) 8px 4px;background:linear-gradient(180deg,rgba(10,10,10,.95) 60%,rgba(10,10,10,0))}
+.det .dh{position:sticky;top:0;z-index:2;display:flex;justify-content:flex-end;padding:calc(8px + env(safe-area-inset-top)) 8px 4px;background:linear-gradient(180deg,rgba(238,238,236,.95) 60%,rgba(238,238,236,0))}
 .det .db{padding:0 var(--sx) 36px}
 .det h2{font-size:clamp(42px,12.5vw,60px)}
-.det p{font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:1.75;color:#dcdad5;margin:18px 0 24px}
+.det p{font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:1.75;color:#2e2d2b;margin:18px 0 24px}
 .gal{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.gal img{width:100%;height:auto;background:#151515}
+.gal img{width:100%;height:auto;background:#d9d8d4}
 .gal .w{grid-column:span 2}
-.det .nx{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:28px;padding-top:18px;border-top:1px solid #2a2a2a;min-height:44px;text-align:left}
+.det .nx{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:28px;padding-top:18px;border-top:1px solid rgba(10,10,10,.14);min-height:44px;text-align:left}
 .lb{position:fixed;inset:0;z-index:70;background:rgba(10,10,10,.6);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);display:none;align-items:center;justify-content:center;padding:64px 8px}
 .lb.open{display:flex}
 .lb img{max-width:100%;max-height:100%;object-fit:contain}
@@ -125,38 +121,38 @@ body.lock{overflow:hidden}
 </header>
 <main>
 <section id="inicio">
-  <div class="ph"><img class="qimg" src="./mobile/m-capa.jpg?v=20261129m2" alt="" data-alt="aHero" decoding="async"></div>
-  <div class="ov"></div>
-  <div class="tx">
-    <h1 class="big"><span class="qa d1" style="display:block" data-t="h1a">O futuro,</span><span class="qa d2" style="display:block" data-t="h1b">revelado</span><span class="qa d3" style="display:block" data-t="h1c">em cada</span><span class="qa d4" style="display:block" data-t="h1d">detalhe.</span></h1>
-    <p class="sub qa d4" data-t="sub">Imagens de arquitetura com o rigor da fotografia e a emoção do cinema. Para projetos que merecem ser vistos antes de existir.</p>
-    <a href="#projetos" class="btn qa d5" data-t="ver">Ver projetos</a>
-  </div>
-  <div class="bt lbl qa d5">
-    <span data-t="heroCap">Residência Blueinc — Padovani Arquitetos</span>
-    <a href="#estudio" class="btn" data-t="conhecer">Conhecer o estúdio</a>
-  </div>
+  <div class="ph"><img class="qimg" src="./mobile/m-capa.jpg?v=20261129m3" alt="" data-alt="aHero" decoding="async"></div>
+  <h1 class="big"><span class="qa d1" style="display:block" data-t="h1a">O futuro,</span><span class="qa d2" style="display:block" data-t="h1b">revelado</span><span class="qa d3" style="display:block" data-t="h1c">em cada</span><span class="qa d4" style="display:block" data-t="h1d">detalhe.</span></h1>
+  <p class="sub qa d4" data-t="subS">Imagens de arquitetura com o rigor da fotografia e a emoção do cinema.</p>
+  <a href="#projetos" class="btn qa d5" data-t="ver">Ver projetos</a>
+  <div class="since lbl qa d5"><span data-t="since1">Visualização 3D</span><br><span data-t="since2">fotorrealista</span><br><span data-t="since3">desde 2021</span></div>
 </section>
 <section id="estudio">
   <h2 class="big"><span class="qa d1" style="display:block" data-t="h2a">Cada imagem,</span><span class="qa d2" style="display:block" data-t="h2b">uma história.</span></h2>
   <p class="qa d3" data-t="est">Antes da primeira pedra, existe uma atmosfera a ser revelada. César Miguel fundou a QeZar 3D Studio para traduzir projetos em espaços que já parecem habitados, onde a luz, a matéria e o silêncio são pensados com a mesma precisão da arquitetura.</p>
   <a href="#projetos" class="btn qa d4" data-t="ver">Ver projetos</a>
-  <div class="ph2 qa d4"><img src="./mobile/m-estudio.jpg?v=20261129m2" alt="" data-alt="aEst" loading="lazy" decoding="async"></div>
+  <div class="ph2 qa d4"><img src="./mobile/m-estudio.jpg?v=20261129m3" alt="" data-alt="aEst" loading="lazy" decoding="async"></div>
   <div class="cap lbl qa d5" data-t="cap">César Miguel — Fundador e diretor de arte</div>
 </section>
 <section id="projetos">
   <div id="cards"></div>
-  <div class="more"><a href="https://www.behance.net/qzarstudio" target="_blank" rel="noopener" class="btn" data-t="mais">Ver mais projetos</a></div>
+  <a href="https://www.behance.net/qzarstudio" target="_blank" rel="noopener" class="btn more" data-t="mais">Ver mais projetos</a>
 </section>
 <section id="contato">
   <h2 class="big"><span class="qa d1" style="display:block" data-t="c1">Seu projeto</span><span class="qa d2" style="display:block" data-t="c2">merece ser</span><span class="qa d3" style="display:block" data-t="c3">visto antes.</span></h2>
-  <div class="ci qa d3"><span class="k lbl">E-mail</span><a class="em" href="mailto:cesar.qezarstudio@gmail.com">cesar.qezarstudio@gmail.com</a></div>
-  <div class="ci qa d4"><span class="k lbl" data-t="tel">Telefone</span><a class="ph" href="https://wa.me/5513988295698" target="_blank" rel="noopener">+55 (13) 98829-5698</a></div>
-  <div class="ci qa d5"><span class="k lbl" data-t="redes">Redes</span><div class="so"><a href="https://www.instagram.com/qezar.studio" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/in/qezarstudio" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.behance.net/qzarstudio" target="_blank" rel="noopener">Behance</a></div></div>
-  <footer class="lbl">
-    <span class="fl"><span>© 2026</span><img src="./logo.webp" alt="QeZar"><span>3D Studio</span></span>
-    <nav><a href="#estudio" data-t="estudio">Estúdio</a><a href="#projetos" data-t="projetosM">Projetos</a><a href="https://wa.me/5513988295698" target="_blank" rel="noopener" data-t="agendar">Agendar conversa</a></nav>
-    <a href="#inicio" class="btn" style="color:var(--lt)" data-t="topo">Voltar ao topo</a>
+  <p class="qa d3" data-t="ctxt">Vamos conversar sobre o seu próximo projeto. Envie uma mensagem ou fale com a gente por e-mail.</p>
+  <ul class="ct qa d4">
+    <li><a href="mailto:cesar.qezarstudio@gmail.com"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="1.5" y="3.5" width="15" height="11"/><path d="M1.5 4l7.5 6 7.5-6"/></svg>cesar.qezarstudio@gmail.com</a></li>
+    <li><a href="https://wa.me/5513988295698" target="_blank" rel="noopener"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 1.8l2.6 3-1.4 2a9 9 0 0 0 5 5l2-1.4 3 2.6-1.3 2.4c-6.5.3-12.6-5.8-12.3-12.3z"/></svg>+55 (13) 98829-5698</a></li>
+    <li><a href="https://www.instagram.com/qezar.studio" target="_blank" rel="noopener"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="2" y="2" width="14" height="14" rx="4"/><circle cx="9" cy="9" r="3.2"/><circle cx="13.2" cy="4.8" r=".6" fill="currentColor"/></svg>@qezar.studio</a></li>
+  </ul>
+  <a href="https://wa.me/5513988295698" target="_blank" rel="noopener" class="btn ag qa d5" data-t="agendar">Agendar conversa</a>
+  <footer>
+    <div class="fl"><img src="./logo.webp" alt="QeZar"></div>
+    <div class="lbl" style="margin-top:6px" data-t="foot">3D Studio · desde 2021</div>
+    <div class="soc lbl"><a href="https://www.instagram.com/qezar.studio" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/in/qezarstudio" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.behance.net/qzarstudio" target="_blank" rel="noopener">Behance</a></div>
+    <small class="lbl" data-t="rights">© 2026 QeZar 3D Studio. Todos os direitos reservados.</small>
+    <a href="#inicio" class="btn top" data-t="topo">Voltar ao topo</a>
   </footer>
 </section>
 </main>
@@ -190,7 +186,7 @@ body.lock{overflow:hidden}
 </div>
 <script>
 (function(){
-var V='20261129m2';
+var V='20261129m3';
 var D={"proj-1": {"name": "Aram 105", "pt": "A integração entre estar e jantar combina a nobreza da madeira, a leveza das formas orgânicas e a presença marcante do cobogó, que adiciona textura e permeabilidade visual ao ambiente. A luz natural valoriza a paleta neutra e os materiais, criando uma atmosfera sofisticada, acolhedora e atemporal.", "en": "Living and dining flow together, pairing the richness of wood with the lightness of organic forms and the bold presence of the cobogó screen, which brings texture and visual permeability to the space. Natural light draws out the neutral palette and materials, creating an atmosphere that is refined, warm and timeless.", "es": "La integración entre sala y comedor combina la nobleza de la madera, la ligereza de las formas orgánicas y la presencia rotunda de la celosía cerámica, que aporta textura y permeabilidad visual al espacio. La luz natural realza la paleta neutra y los materiales, creando una atmósfera sofisticada, acogedora y atemporal."}, "proj-2": {"name": "Ondera", "pt": "Torre residencial à beira da Baía de Biscayne, em Miami, com referência ao Aston Martin Residences. A silhueta esbelta se curva suavemente até o topo, e os balcões contínuos em branco desenham linhas de luz e sombra ao longo de toda a fachada. Vista do mar, da rua ou do céu, a Ondera assume presença escultórica no skyline e une arquitetura, paisagem tropical e a vida à beira d’água.", "en": "A residential tower on Biscayne Bay, Miami, referencing the Aston Martin Residences. Its slender silhouette curves gently toward the top, while continuous white balconies trace lines of light and shadow across the entire façade. Seen from the water, the street or the sky, Ondera takes on a sculptural presence on the skyline, bringing together architecture, tropical landscape and waterfront living.", "es": "Torre residencial frente a la Bahía de Biscayne, en Miami, con referencia al Aston Martin Residences. Su silueta esbelta se curva suavemente hasta la cima, y los balcones continuos en blanco dibujan líneas de luz y sombra a lo largo de toda la fachada. Vista desde el mar, la calle o el cielo, Ondera adquiere una presencia escultórica en el skyline y une arquitectura, paisaje tropical y la vida frente al agua."}, "proj-3": {"name": "Euclydes 202", "pt": "Estar, jantar e cozinha se integram em um único gesto: marcenaria em madeira natural, couro caramelo e tons de areia compõem um apartamento de convívio fluido. Os pendentes em fibra natural marcam o eixo da mesa, enquanto a luz filtrada pelas cortinas e a iluminação embutida revelam cada textura, criando uma atmosfera acolhedora, contemporânea e atemporal.", "en": "Living, dining and kitchen come together in a single gesture: natural wood joinery, caramel leather and sand tones shape an apartment made for easy, flowing living. Natural-fiber pendants mark the axis of the table, while light filtered through sheer curtains and recessed lighting reveal every texture, creating an atmosphere that is warm, contemporary and timeless.", "es": "Sala, comedor y cocina se integran en un solo gesto: carpintería en madera natural, cuero caramelo y tonos arena componen un departamento de convivencia fluida. Las lámparas de fibra natural marcan el eje de la mesa, mientras la luz filtrada por las cortinas y la iluminación empotrada revelan cada textura, creando una atmósfera acogedora, contemporánea y atemporal."}, "proj-4": {"name": "Willenn & Enverlen", "pt": "Duas torres curvas no coração de Las Vegas, com referência ao Encore Las Vegas. Willenn e Enverlen se erguem lado a lado como lâminas de vidro escuro, contornadas por frisos de luz que desenham cada pavimento contra o céu noturno. Do alto, da rua ou da borda da piscina infinita, o conjunto transforma a noite do deserto em cenário: uma arquitetura de presença marcante, feita para ser vista e vivida depois que o sol se põe.", "en": "Two curved towers in the heart of Las Vegas, referencing Encore Las Vegas. Willenn and Enverlen rise side by side like blades of dark glass, outlined by bands of light that trace every floor against the night sky. From above, from the street or from the edge of the infinity pool, the ensemble turns the desert night into a stage: architecture with a striking presence, made to be seen and lived after the sun goes down.", "es": "Dos torres curvas en el corazón de Las Vegas, con referencia al Encore Las Vegas. Willenn y Enverlen se elevan lado a lado como láminas de vidrio oscuro, contorneadas por franjas de luz que dibujan cada piso contra el cielo nocturno. Desde lo alto, desde la calle o desde el borde de la piscina infinita, el conjunto convierte la noche del desierto en escenario: una arquitectura de presencia contundente, hecha para ser vista y vivida después de que se pone el sol."}};
 var P=[
  {id:'proj-3',cover:'web-p3-capa.jpg',g:[['web-p3-1.jpg','w'],['web-p3-2.jpg','w'],['web-p3-3.jpg',''],['web-p3-4.jpg',''],['web-p3-5.jpg','w']]},
@@ -199,9 +195,9 @@ var P=[
  {id:'proj-4',cover:'web-p4-capa.jpg',g:[['web-p4-1.jpg','w'],['web-p4-2.jpg',''],['web-p4-3.jpg',''],['web-p4-4.jpg',''],['web-p4-5.jpg','']]}
 ];
 var T={
- PT:{h1a:'O futuro,',h1b:'revelado',h1c:'em cada',h1d:'detalhe.',sub:'Imagens de arquitetura com o rigor da fotografia e a emoção do cinema. Para projetos que merecem ser vistos antes de existir.',ver:'Ver projetos',heroCap:'Residência Blueinc — Padovani Arquitetos',conhecer:'Conhecer o estúdio',estudio:'Estúdio',h2a:'Cada imagem,',h2b:'uma história.',est:'Antes da primeira pedra, existe uma atmosfera a ser revelada. César Miguel fundou a QeZar 3D Studio para traduzir projetos em espaços que já parecem habitados, onde a luz, a matéria e o silêncio são pensados com a mesma precisão da arquitetura.',cap:'César Miguel — Fundador e diretor de arte',projetosM:'Projetos',mais:'Ver mais projetos',contato:'Contato',c1:'Seu projeto',c2:'merece ser',c3:'visto antes.',tel:'Telefone',redes:'Redes',agendar:'Agendar conversa',topo:'Voltar ao topo',prox:'Próximo projeto',aLang:'Idioma',aClose:'Fechar',aPrev:'Imagem anterior',aNext:'Próxima imagem',aHero:'Residência Blueinc, Padovani Arquitetos — visualização 3D fotorrealista',aEst:'César Miguel, fundador da QeZar 3D Studio',img:'imagem',open:'Ver detalhes de'},
- EN:{h1a:'The future,',h1b:'revealed',h1c:'in every',h1d:'detail.',sub:'Architectural visualization with the precision of photography and the emotion of cinema. For projects that deserve to be seen before they are built.',ver:'Explore projects',heroCap:'Blueinc Residence — Padovani Arquitetos',conhecer:'Discover the studio',estudio:'Studio',h2a:'Every image,',h2b:'tells a story.',est:'Before the first stone is laid, there is an atmosphere waiting to be revealed. César Miguel founded QeZar 3D Studio to turn designs into spaces that already feel lived in, where light, materials and silence are crafted with the same precision as the architecture itself.',cap:'César Miguel — Founder & Art Director',projetosM:'Projects',mais:'See more work',contato:'Contact',c1:'Your project',c2:'deserves to be',c3:'seen first.',tel:'Phone',redes:'Social',agendar:'Book a call',topo:'Back to top',prox:'Next project',aLang:'Language',aClose:'Close',aPrev:'Previous image',aNext:'Next image',aHero:'Blueinc Residence, Padovani Arquitetos — photorealistic 3D visualization',aEst:'César Miguel, founder of QeZar 3D Studio',img:'image',open:'View details of'},
- ES:{h1a:'El futuro,',h1b:'revelado',h1c:'en cada',h1d:'detalle.',sub:'Imágenes de arquitectura con la precisión de la fotografía y la emoción del cine. Para proyectos que merecen ser vistos antes de construirse.',ver:'Ver proyectos',heroCap:'Residencia Blueinc — Padovani Arquitetos',conhecer:'Conozca el estudio',estudio:'Estudio',h2a:'Cada imagen,',h2b:'una historia.',est:'Antes de la primera piedra, hay una atmósfera por descubrir. César Miguel fundó QeZar 3D Studio para convertir proyectos en espacios que ya parecen habitados, donde la luz, la materia y el silencio se trabajan con la misma precisión que la arquitectura.',cap:'César Miguel — Fundador y director de arte',projetosM:'Proyectos',mais:'Ver más proyectos',contato:'Contacto',c1:'Su proyecto',c2:'merece',c3:'verse antes.',tel:'Teléfono',redes:'Redes',agendar:'Agendar reunión',topo:'Volver arriba',prox:'Siguiente proyecto',aLang:'Idioma',aClose:'Cerrar',aPrev:'Imagen anterior',aNext:'Imagen siguiente',aHero:'Residencia Blueinc, Padovani Arquitetos — visualización 3D fotorrealista',aEst:'César Miguel, fundador de QeZar 3D Studio',img:'imagen',open:'Ver detalles de'}
+ PT:{subS:'Imagens de arquitetura com o rigor da fotografia e a emoção do cinema.',since1:'Visualização 3D',since2:'fotorrealista',since3:'desde 2021',ctxt:'Vamos conversar sobre o seu próximo projeto. Envie uma mensagem ou fale com a gente por e-mail.',foot:'3D Studio · desde 2021',rights:'© 2026 QeZar 3D Studio. Todos os direitos reservados.',h1a:'O futuro,',h1b:'revelado',h1c:'em cada',h1d:'detalhe.',sub:'Imagens de arquitetura com o rigor da fotografia e a emoção do cinema. Para projetos que merecem ser vistos antes de existir.',ver:'Ver projetos',heroCap:'Residência Blueinc — Padovani Arquitetos',conhecer:'Conhecer o estúdio',estudio:'Estúdio',h2a:'Cada imagem,',h2b:'uma história.',est:'Antes da primeira pedra, existe uma atmosfera a ser revelada. César Miguel fundou a QeZar 3D Studio para traduzir projetos em espaços que já parecem habitados, onde a luz, a matéria e o silêncio são pensados com a mesma precisão da arquitetura.',cap:'César Miguel — Fundador e diretor de arte',projetosM:'Projetos',mais:'Ver mais projetos',contato:'Contato',c1:'Seu projeto',c2:'merece ser',c3:'visto antes.',tel:'Telefone',redes:'Redes',agendar:'Agendar conversa',topo:'Voltar ao topo',prox:'Próximo projeto',aLang:'Idioma',aClose:'Fechar',aPrev:'Imagem anterior',aNext:'Próxima imagem',aHero:'Residência Blueinc, Padovani Arquitetos — visualização 3D fotorrealista',aEst:'César Miguel, fundador da QeZar 3D Studio',img:'imagem',open:'Ver detalhes de'},
+ EN:{subS:'Architectural visualization with the precision of photography and the emotion of cinema.',since1:'Photorealistic',since2:'3D visualization',since3:'since 2021',ctxt:"Let's talk about your next project. Send us a message or reach out by email.",foot:'3D Studio · since 2021',rights:'© 2026 QeZar 3D Studio. All rights reserved.',h1a:'The future,',h1b:'revealed',h1c:'in every',h1d:'detail.',sub:'Architectural visualization with the precision of photography and the emotion of cinema. For projects that deserve to be seen before they are built.',ver:'Explore projects',heroCap:'Blueinc Residence — Padovani Arquitetos',conhecer:'Discover the studio',estudio:'Studio',h2a:'Every image,',h2b:'tells a story.',est:'Before the first stone is laid, there is an atmosphere waiting to be revealed. César Miguel founded QeZar 3D Studio to turn designs into spaces that already feel lived in, where light, materials and silence are crafted with the same precision as the architecture itself.',cap:'César Miguel — Founder & Art Director',projetosM:'Projects',mais:'See more work',contato:'Contact',c1:'Your project',c2:'deserves to be',c3:'seen first.',tel:'Phone',redes:'Social',agendar:'Book a call',topo:'Back to top',prox:'Next project',aLang:'Language',aClose:'Close',aPrev:'Previous image',aNext:'Next image',aHero:'Blueinc Residence, Padovani Arquitetos — photorealistic 3D visualization',aEst:'César Miguel, founder of QeZar 3D Studio',img:'image',open:'View details of'},
+ ES:{subS:'Imágenes de arquitectura con la precisión de la fotografía y la emoción del cine.',since1:'Visualización 3D',since2:'fotorrealista',since3:'desde 2021',ctxt:'Hablemos de su próximo proyecto. Envíenos un mensaje o escríbanos por correo.',foot:'3D Studio · desde 2021',rights:'© 2026 QeZar 3D Studio. Todos los derechos reservados.',h1a:'El futuro,',h1b:'revelado',h1c:'en cada',h1d:'detalle.',sub:'Imágenes de arquitectura con la precisión de la fotografía y la emoción del cine. Para proyectos que merecen ser vistos antes de construirse.',ver:'Ver proyectos',heroCap:'Residencia Blueinc — Padovani Arquitetos',conhecer:'Conozca el estudio',estudio:'Estudio',h2a:'Cada imagen,',h2b:'una historia.',est:'Antes de la primera piedra, hay una atmósfera por descubrir. César Miguel fundó QeZar 3D Studio para convertir proyectos en espacios que ya parecen habitados, donde la luz, la materia y el silencio se trabajan con la misma precisión que la arquitectura.',cap:'César Miguel — Fundador y director de arte',projetosM:'Proyectos',mais:'Ver más proyectos',contato:'Contacto',c1:'Su proyecto',c2:'merece',c3:'verse antes.',tel:'Teléfono',redes:'Redes',agendar:'Agendar reunión',topo:'Volver arriba',prox:'Siguiente proyecto',aLang:'Idioma',aClose:'Cerrar',aPrev:'Imagen anterior',aNext:'Imagen siguiente',aHero:'Residencia Blueinc, Padovani Arquitetos — visualización 3D fotorrealista',aEst:'César Miguel, fundador de QeZar 3D Studio',img:'imagen',open:'Ver detalles de'}
 };
 var lang='PT',cur=0,$=function(id){return document.getElementById(id)};
 function L(k){return T[lang][k]}
@@ -247,7 +243,7 @@ var tx=null;$('lb').addEventListener('touchstart',function(e){tx=e.touches[0].cl
 $('lb').addEventListener('touchend',function(e){if(tx==null)return;var dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>40)lbStep(dx<0?1:-1)});
 $('lb').addEventListener('click',function(e){if(e.target===this)this.classList.remove('open')});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){if($('lb').classList.contains('open'))$('lb').classList.remove('open');else{$('det').classList.remove('open');$('menu').classList.remove('open');lock(false)}}});
-var hdr=$('hdr');function hc(){var r=$('estudio').getBoundingClientRect(),h=$('inicio').getBoundingClientRect();hdr.classList.toggle('ink',r.top<=40&&r.bottom>40);hdr.classList.toggle('solid',h.bottom<=60)}
+function hc(){}
 window.addEventListener('scroll',hc,{passive:true});
 var io;function obs(){if(!('IntersectionObserver' in window)){[].forEach.call(document.querySelectorAll('section,.card'),function(s){s.classList.add('on')});return}
  if(!io)io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('on');io.unobserve(en.target)}})},{threshold:.15});
