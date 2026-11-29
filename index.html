@@ -362,7 +362,7 @@ class Component extends DCLogic {
   }
   goProj(dir) {
     const n = 4;
-    this.setState({ infoOn: false });
+    this.setState({ infoOn: false, detail: false });
     clearTimeout(this.infoT);
     const to = (((this.state.slide ?? this.state.pi) + dir) % n + n) % n;
     this.setState({ slide: to });
