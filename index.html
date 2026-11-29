@@ -36,6 +36,7 @@ a:hover{color:#b9b7b1;}
 .qa.d1{transition-delay:.12s}.qa.d2{transition-delay:.26s}.qa.d3{transition-delay:.42s}.qa.d4{transition-delay:.58s}.qa.d5{transition-delay:.74s}
 .qimg{opacity:0;transform:scale(1.07);transition:opacity 1.5s ease,transform 2.6s cubic-bezier(.2,.7,.2,1);}
 .qon .qa,.qon .qimg{opacity:1;transform:none;}
+.qreset .qa,.qreset .qimg{transition:none !important;}
 @media (prefers-reduced-motion: reduce){.qa,.qimg{transition:none !important;opacity:1;transform:none;}}
 @keyframes lbIn{from{opacity:0;transform:scale(0.97);}to{opacity:1;transform:none;}}
 </style>
@@ -247,7 +248,7 @@ class Component extends DCLogic {
     try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; if (location.hash) history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
     window.scrollTo(0, 0); window.addEventListener('load', () => { window.scrollTo(0, 0); setTimeout(() => window.scrollTo(0, 0), 60); }, { once: true });
     [0, 120, 400].forEach(ms => setTimeout(() => { if (!this._userScrolled) window.scrollTo(0, 0); }, ms)); const mark = () => { this._userScrolled = true; }; window.addEventListener('wheel', mark, { once: true, passive: true }); window.addEventListener('touchstart', mark, { once: true, passive: true }); window.addEventListener('keydown', mark, { once: true });
-    document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return; const id = a.getAttribute('href').slice(1); const t = id ? document.getElementById(id) : null; e.preventDefault(); if (t) t.scrollIntoView({ behavior: 'smooth' }); else window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return; const id = a.getAttribute('href').slice(1); const t = id ? document.getElementById(id) : null; e.preventDefault(); if (t && id === 'estudio') this.replayEst(t); if (t) t.scrollIntoView({ behavior: 'smooth' }); else window.scrollTo({ top: 0, behavior: 'smooth' }); });
     const ini = document.getElementById('inicio'); const est = document.getElementById('estudio');
     requestAnimationFrame(() => requestAnimationFrame(() => { if (ini) ini.classList.add('qon'); }));
     if (est) { if ('IntersectionObserver' in window) { this.qio = new IntersectionObserver(es => { es.forEach(en => { if (en.isIntersecting) { est.classList.add('qon'); this.qio.disconnect(); } }); }, { threshold: 0.2 }); this.qio.observe(est); } else est.classList.add('qon'); }
@@ -324,6 +325,12 @@ class Component extends DCLogic {
     window.addEventListener('scroll', this.onScroll, { passive: true });
     window.addEventListener('resize', this.onScroll);
     this.onScroll();
+  }
+  replayEst(est) {
+    if (this.qio) this.qio.disconnect();
+    est.classList.add('qreset'); est.classList.remove('qon'); void est.offsetHeight; est.classList.remove('qreset');
+    const io = new IntersectionObserver(es => { es.forEach(en => { if (en.isIntersecting) { est.classList.add('qon'); io.disconnect(); } }); }, { threshold: 0.6 });
+    io.observe(est); this.qio = io;
   }
   componentWillUnmount() {
     window.removeEventListener('scroll', this.onScroll);
