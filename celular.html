@@ -1,244 +1,298 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>QeZar 3D Studio – Site celular</title>
-<script src="./support.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>QeZar 3D Studio</title>
+<meta name="description" content="Imagens de arquitetura com o rigor da fotografia e a emoção do cinema.">
+<script>try{history.scrollRestoration='manual'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eeeeec;--ink:#0a0a0a;--ink2:#2e2d2b;--mute:#6f6d68;--line:rgba(10,10,10,.14);--sx:20px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%}
+body{font-family:'Archivo',Helvetica,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+img{display:block;max-width:100%}
+.mono{font-family:'IBM Plex Mono',monospace}
+.lbl{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.big{font-weight:850;font-stretch:72%;text-transform:uppercase;line-height:.86;letter-spacing:-.01em;margin:0}
+
+/* header */
+.hdr{position:fixed;top:0;left:0;right:0;z-index:30;padding:calc(10px + env(safe-area-inset-top)) var(--sx) 10px;display:flex;align-items:center;justify-content:space-between;background:rgba(238,238,236,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:background .3s}
+.logo{display:flex;align-items:flex-end;gap:8px}
+.logo img{height:56px;width:auto;margin:-20px -13px -20px -10px}
+.logo span{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.08em;text-transform:uppercase;position:relative;top:-7px}
+.hr{display:flex;align-items:center;gap:6px}
+.lang{position:relative}
+.lang>button{display:flex;align-items:center;gap:5px;height:44px;padding:0 8px}
+.lang ul{position:absolute;right:0;top:100%;margin:0;padding:6px 0;list-style:none;background:var(--ink);min-width:64px;display:none}
+.lang.open ul{display:block}
+.lang li button{display:block;width:100%;text-align:left;padding:10px 14px;color:#f2f1ee}
+.burger{width:44px;height:44px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px}
+.burger i{display:block;width:22px;height:1.5px;background:var(--ink)}
+
+/* sections */
+section{position:relative;padding:0 var(--sx)}
+.idx{display:flex;align-items:center;gap:12px;margin:0 0 18px}
+.idx b{font-weight:500}
+.idx::after{content:"";width:56px;height:1px;background:var(--ink);opacity:.5}
+
+/* 01 hero */
+#inicio{min-height:100svh;padding-top:92px;overflow:hidden}
+#inicio .ph{position:absolute;right:0;top:172px;bottom:0;width:66%;overflow:hidden}
+#inicio .ph img{width:100%;height:100%;object-fit:cover;object-position:46% 50%}
+#inicio .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(238,238,236,.55) 0%,rgba(238,238,236,0) 38%),linear-gradient(180deg,rgba(238,238,236,0) 70%,rgba(10,10,10,.35) 100%)}
+#inicio h1{position:relative;z-index:2;font-size:clamp(58px,18.5vw,86px)}
+#inicio .sub{position:relative;z-index:2;margin:20px 0 0;max-width:calc(34% - 6px);font-size:11px;line-height:1.55;letter-spacing:.04em;text-transform:uppercase;color:var(--ink2)}
+.btn{display:inline-flex;align-items:center;gap:12px;height:44px;padding:0 18px;background:var(--ink);color:#f2f1ee}
+.btn svg,.lnk svg{width:16px;height:16px}
+#inicio .btn{position:relative;z-index:2;margin-top:22px}
+#inicio .since{position:absolute;right:var(--sx);bottom:26px;z-index:2;color:#f2f1ee;text-align:right;line-height:1.6;font-size:10px}
+#inicio .down{position:absolute;left:50%;bottom:18px;z-index:2;transform:translateX(-50%);width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#f2f1ee}
+
+/* 02 studio */
+#estudio{padding-top:88px;padding-bottom:28px}
+#estudio h2{font-size:clamp(50px,15.5vw,72px)}
+#estudio p{margin:20px 0 0;font-size:14px;line-height:1.6;color:var(--ink2);max-width:520px}
+.lnk{display:inline-flex;align-items:center;gap:10px;margin-top:18px;height:44px;font-weight:600}
+#estudio .ph2{margin-top:10px;height:min(118vw,520px);overflow:hidden;position:relative}
+#estudio .ph2 img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+#estudio .cap{margin-top:10px;color:var(--mute);font-size:10px}
+
+/* 03 projects */
+#projetos{padding-top:72px;padding-bottom:20px}
+.card{display:block;width:100%;text-align:left;padding:0;margin:0 0 26px}
+.card .im{aspect-ratio:16/10;overflow:hidden;background:#d9d8d4}
+.card .im img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.card:active .im img{transform:scale(1.03)}
+.card .row{display:flex;justify-content:space-between;align-items:flex-start;margin-top:12px;gap:12px}
+.card .n{font-size:10px;color:var(--mute)}
+.card h3{margin:3px 0 0;font-size:22px;font-weight:800;font-stretch:80%;text-transform:uppercase;line-height:.95}
+.card .t{margin-top:4px;font-size:10px;color:var(--mute)}
+.circ{flex:none;width:36px;height:36px;border:1px solid var(--ink);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.circ svg{width:14px;height:14px}
+.more{display:flex;align-items:center;justify-content:center;gap:12px;height:52px;border:1px solid var(--ink);margin:6px 0 8px}
+
+/* 04 contact */
+#contato{padding-top:72px;padding-bottom:36px}
+#contato h2{font-size:clamp(46px,14vw,66px)}
+#contato p{margin:18px 0 22px;font-size:14px;line-height:1.6;color:var(--ink2)}
+.ct{list-style:none;margin:0 0 24px;padding:0;display:flex;flex-direction:column;gap:4px}
+.ct a{display:flex;align-items:center;gap:14px;min-height:44px;font-size:15px}
+.ct svg{width:18px;height:18px;flex:none}
+
+footer{margin:24px var(--sx) 0;padding:44px 0 calc(28px + env(safe-area-inset-bottom));border-top:1px solid var(--line);text-align:center}
+footer .fl img{height:112px;width:auto;margin:-30px auto -34px}
+footer .soc{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;margin:26px 0 16px}
+footer .soc a{display:inline-flex;align-items:center;min-height:44px}
+footer small{display:block;color:var(--mute);font-size:10px}
+
+/* menu (cinza translúcido) */
+.menu{position:fixed;inset:0;z-index:50;background:rgba(10,10,10,.62);backdrop-filter:blur(24px) saturate(1.1);-webkit-backdrop-filter:blur(24px) saturate(1.1);color:#f2f1ee;display:flex;flex-direction:column;padding:calc(10px + env(safe-area-inset-top)) var(--sx) calc(26px + env(safe-area-inset-bottom));visibility:hidden;opacity:0;transition:opacity .45s ease,visibility .45s}
+.menu.open{visibility:visible;opacity:1}
+.menu .top{display:flex;justify-content:space-between;align-items:center}
+.menu .logo img{filter:invert(1)}
+.menu .x{width:44px;height:44px;position:relative}
+.menu .x i{position:absolute;left:11px;top:21px;width:22px;height:1.5px;background:#f2f1ee}
+.menu .x i:first-child{transform:rotate(45deg)}.menu .x i:last-child{transform:rotate(-45deg)}
+.menu nav{margin-top:54px;display:flex;flex-direction:column}
+.menu nav a{font-size:40px;font-weight:800;font-stretch:75%;text-transform:uppercase;line-height:1;padding:8px 0;opacity:0;transform:translateY(18px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.menu.open nav a{opacity:1;transform:none}
+.menu.open nav a:nth-child(2){transition-delay:.06s}.menu.open nav a:nth-child(3){transition-delay:.12s}
+.menu .bot{margin-top:auto;border-top:1px solid rgba(242,241,238,.25);padding-top:20px}
+.menu .bot a{display:flex;align-items:center;min-height:40px;font-size:12px}
+.menu .bot small{display:block;margin-top:14px;font-size:10px;color:#b9b7b1}
+
+/* detail */
+.det{position:fixed;inset:0;z-index:60;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;transform:translateY(100%);transition:transform .6s cubic-bezier(.7,0,.2,1);-webkit-overflow-scrolling:touch}
+.det.open{transform:none}
+.det .dh{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:calc(10px + env(safe-area-inset-top)) var(--sx) 10px;background:rgba(238,238,236,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.det .dh .x i{background:var(--ink)}
+.det .x{width:44px;height:44px;position:relative}
+.det .x i{position:absolute;left:11px;top:21px;width:22px;height:1.5px}
+.det .x i:first-child{transform:rotate(45deg)}.det .x i:last-child{transform:rotate(-45deg)}
+.det .db{padding:8px var(--sx) 40px}
+.det h2{font-size:clamp(44px,13vw,62px);margin-top:6px}
+.det p{font-size:14px;line-height:1.65;color:var(--ink2);margin:16px 0 22px}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gal img{width:100%;height:auto;background:#d9d8d4}
+.gal .w{grid-column:span 2}
+.det .nx{display:flex;justify-content:space-between;align-items:center;margin-top:26px;padding-top:18px;border-top:1px solid var(--line);min-height:44px}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:70;background:rgba(10,10,10,.94);display:none;align-items:center;justify-content:center}
+.lb.open{display:flex}
+.lb img{max-width:100%;max-height:100%;object-fit:contain}
+.lb .x{position:absolute;top:calc(8px + env(safe-area-inset-top));right:8px;width:44px;height:44px}
+.lb .x i{position:absolute;left:11px;top:21px;width:22px;height:1.5px;background:#f2f1ee}
+.lb .x i:first-child{transform:rotate(45deg)}.lb .x i:last-child{transform:rotate(-45deg)}
+.lb .c{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:#b9b7b1;font-size:11px}
+
+/* entrance */
+.qa{opacity:0;transform:translateY(22px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.qimg{opacity:0;transform:scale(1.06);transition:opacity 1.4s ease,transform 2.4s cubic-bezier(.2,.7,.2,1)}
+.on .qa,.on .qimg{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.22s}.d3{transition-delay:.36s}.d4{transition-delay:.5s}.d5{transition-delay:.64s}
+@media (prefers-reduced-motion:reduce){.qa,.qimg,.det,.menu,.menu nav a{transition:none!important;opacity:1;transform:none}}
+body.lock{overflow:hidden}
+</style>
 </head>
 <body>
-<x-dc>
-<helmet>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700;800;900&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<style>
-body{margin:0;background:#0a0a0a}
-a{color:#f2f1ee;text-decoration:none}a:hover{color:#b9b7b1}
-</style>
-</helmet>
-<div style="position: relative; width: 100%; max-width: 480px; margin: 0 auto; background: #0a0a0a; color: #f2f1ee; font-family: 'Archivo', Helvetica, sans-serif; overflow: hidden">
+<header class="hdr">
+  <a href="#inicio" class="logo" aria-label="QeZar 3D Studio"><img src="./logo.webp" alt="QeZar"><span>3D Studio</span></a>
+  <div class="hr">
+    <div class="lang" id="lang"><button type="button" aria-haspopup="true" aria-expanded="false" data-aria="aLang" class="lbl"><span id="langCur">PT</span><span style="font-size:8px">▾</span></button><ul id="langList"></ul></div>
+    <button type="button" class="burger" id="openMenu" aria-label="Menu"><i></i><i></i><i></i></button>
+  </div>
+</header>
 
-  <!-- CABEÇALHO -->
-  <header style="position: absolute; top: 0; left: 20px; right: 20px; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 14px 0; border-bottom: 1px solid rgba(242,241,238,0.25); color: #f2f1ee">
-    <a href="#inicio" style="display: flex; align-items: flex-end; gap: 10px; color: #f2f1ee; white-space: nowrap">
-      <img src="./img/logo.webp" alt="QeZar" style="display: block; height: 64px; width: auto; margin: -24px -15px -24px -11px; filter: invert(1)">
-      <span style="position: relative; top: -8px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; line-height: 1; letter-spacing: 0.08em; text-transform: uppercase">3D Studio</span>
-    </a>
-    <div style="display: flex; align-items: center; gap: 10px">
-      <button style="cursor: pointer; border: 0; background: none; padding: 12px 0; display: flex; align-items: center; gap: 6px; color: #f2f1ee; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase" aria-label="Idioma"><span>PT</span><span style="font-size: 8px">▾</span></button>
-      <a href="#contato" style="display: inline-flex; align-items: center; justify-content: center; padding: 8px 10px; border: 1px solid #f2f1ee; color: #f2f1ee; white-space: nowrap; font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase">Contato</a>
-      <button onClick="{{ openMenu }}" aria-label="Menu" style="cursor: pointer; border: 0; background: none; padding: 0; width: 44px; height: 44px">
-        <span style="display: flex; flex-direction: column; justify-content: center; gap: 5px; width: 22px; margin: 0 auto"><span style="display: block; height: 1.5px; background: #f2f1ee"></span><span style="display: block; height: 1.5px; background: #f2f1ee"></span><span style="display: block; height: 1.5px; background: #f2f1ee"></span></span>
-      </button>
-    </div>
-  </header>
+<main>
+<section id="inicio">
+  <div class="ph"><img class="qimg" src="./mobile/m-capa.jpg?v=20261129m1" alt="" data-alt="aHero" decoding="async"></div>
+  <div class="idx lbl qa d1"><b>01</b> / 04</div>
+  <h1 class="big"><span class="qa d1" style="display:block" data-t="h1a">O futuro,</span><span class="qa d2" style="display:block" data-t="h1b">revelado</span><span class="qa d3" style="display:block" data-t="h1c">em cada</span><span class="qa d4" style="display:block" data-t="h1d">detalhe.</span></h1>
+  <p class="sub mono qa d4" data-t="sub">Imagens de arquitetura com o rigor da fotografia e a emoção do cinema.</p>
+  <a href="#projetos" class="btn lbl qa d5"><span data-t="ver">Ver projetos</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+  <div class="since lbl qa d5"><span data-t="since1">Visualização 3D</span><br><span data-t="since2">fotorrealista</span><br><span data-t="since3">desde 2021</span></div>
+  <a href="#estudio" class="down" data-aria="aDown"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M8 2v11M4 9l4 4 4-4"/></svg></a>
+</section>
 
-  <!-- MENU -->
-  <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-    <div style="position: fixed; top: 0; left: 0; width: 100%; height: 100svh; z-index: 20; box-sizing: border-box; padding: 24px 20px 32px; background: rgba(10,10,10,0.82); backdrop-filter: blur(24px); display: flex; flex-direction: column; justify-content: space-between; color: #f2f1ee">
-      <div style="display: flex; justify-content: flex-end; margin-top: -10px">
-        <button onClick="{{ closeMenu }}" aria-label="Fechar" style="cursor: pointer; border: 0; background: none; padding: 0; width: 44px; height: 44px; position: relative"><span style="position: absolute; left: 11px; top: 21px; width: 22px; height: 1.5px; background: #f2f1ee; transform: rotate(45deg)"></span><span style="position: absolute; left: 11px; top: 21px; width: 22px; height: 1.5px; background: #f2f1ee; transform: rotate(-45deg)"></span></button>
-      </div>
-      <nav style="display: flex; flex-direction: column; gap: 14px; font-weight: 800; font-size: 44px; line-height: 0.95; letter-spacing: -0.045em; text-transform: uppercase">
-        <a href="#estudio" style="color: #f2f1ee">Estúdio</a>
-        <a href="#projetos" style="color: #f2f1ee">Projetos</a>
-        <a href="https://www.behance.net/qzarstudio" target="_blank" rel="noopener" style="color: #f2f1ee">Behance</a>
-        <a href="#contato" style="color: #f2f1ee">Contato</a>
-      </nav>
-      <div style="display: flex; flex-direction: column; gap: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 12px">
-        <a href="mailto:cesar.qezarstudio@gmail.com" style="color: #f2f1ee">cesar.qezarstudio@gmail.com</a>
-        <a href="https://wa.me/5513988295698" target="_blank" rel="noopener" style="color: #f2f1ee">+55 (13) 98829-5698</a>
-      </div>
-    </div>
-  </sc-if>
+<section id="estudio">
+  <div class="idx lbl qa d1"><b>02</b> <span data-t="estudio">Estúdio</span></div>
+  <h2 class="big"><span class="qa d1" style="display:block" data-t="h2a">Cada imagem,</span><span class="qa d2" style="display:block" data-t="h2b">uma história.</span></h2>
+  <p class="qa d3" data-t="est">Antes da primeira pedra, existe uma atmosfera a ser revelada. César Miguel fundou a QeZar 3D Studio para traduzir projetos em espaços que já parecem habitados, onde a luz, a matéria e o silêncio são pensados com a mesma precisão da arquitetura.</p>
+  <a href="#projetos" class="lnk lbl qa d4"><span data-t="ver">Ver projetos</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+  <div class="ph2 qa d4"><img src="./mobile/m-estudio.jpg?v=20261129m1" alt="" data-alt="aEst" loading="lazy" decoding="async"></div>
+  <div class="cap lbl qa d5" data-t="cap">César Miguel — Fundador e diretor de arte</div>
+</section>
 
-  <!-- 01 ABERTURA -->
-  <section id="inicio" style="position: relative; height: 844px; overflow: hidden; background: #0a0a0a">
-    <img src="./img/abertura.jpg" alt="Residência Blueinc, Padovani Arquitetos — visualização 3D fotorrealista" style="position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%">
-    <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,10,0.6) 0%, rgba(10,10,10,0.4) 55%, rgba(10,10,10,0.1) 72%, rgba(10,10,10,0.6) 100%)"></div>
-    <h1 style="position: absolute; left: 20px; right: 20px; top: 92px; margin: 0; font-weight: 800; font-size: 53px; line-height: 0.9; letter-spacing: -0.045em; text-transform: uppercase; color: #f2f1ee; text-shadow: 0 1px 14px rgba(0,0,0,0.45)"><span style="display: block">O futuro, revelado</span><span style="display: block; text-align: right">em cada detalhe.</span></h1>
-    <div style="position: absolute; left: 20px; right: 20px; top: 307px; max-width: 400px; display: flex; flex-direction: column; gap: 28px">
-      <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 14px; line-height: 1.65; color: #e4e2dd; text-shadow: 0 1px 14px rgba(0,0,0,0.45)">Imagens de arquitetura com o rigor da fotografia e a emoção do cinema. Para projetos que merecem ser vistos antes de existir.</p>
-      <div><a href="#projetos" style="display: inline-flex; align-items: center; justify-content: center; padding: 14px 26px; border: 1px solid #f2f1ee; color: #f2f1ee; white-space: nowrap; font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase">Ver projetos</a></div>
-    </div>
-    <div style="position: absolute; left: 20px; right: 20px; bottom: 88px; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: #f2f1ee">
-      <span>Residência Blueinc — Padovani Arquitetos</span>
-      <a href="#estudio" style="display: inline-flex; align-items: center; justify-content: center; padding: 14px 26px; border: 1px solid #f2f1ee; color: #f2f1ee; white-space: nowrap; font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase">Conhecer o estúdio</a>
-    </div>
-  </section>
+<section id="projetos">
+  <div class="idx lbl qa d1"><b>03</b> <span data-t="projetos">Projetos selecionados</span></div>
+  <div id="cards"></div>
+  <a href="https://www.behance.net/qzarstudio" target="_blank" rel="noopener" class="more lbl"><span data-t="mais">Ver mais projetos</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+</section>
 
-  <!-- 02 ESTÚDIO -->
-  <section id="estudio" style="position: relative; height: 844px; overflow: hidden; background: #eeeeec; color: #0a0a0a">
-    <img src="./img/estudio.jpg" alt="César Miguel, fundador da QeZar 3D Studio" style="position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%">
-    <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(238,238,236,0.35) 0%, rgba(238,238,236,0) 18%, rgba(238,238,236,0) 72%, rgba(238,238,236,0.7) 100%)"></div>
-    <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(238,238,236,0) 52%, rgba(238,238,236,0.72) 76%, rgba(238,238,236,0.92) 100%)"></div>
-    <h2 style="position: absolute; left: 20px; right: 20px; top: 92px; margin: 0; font-weight: 800; font-size: 39px; line-height: 0.9; letter-spacing: -0.045em; text-transform: uppercase; color: #0a0a0a"><span style="display: block">Cada imagem,</span><span style="display: block; text-align: right">uma história.</span></h2>
-    <div style="position: absolute; left: 20px; right: 20px; bottom: 72px">
-      <p style="margin: 0 0 36px; max-width: 400px; font-family: 'IBM Plex Mono', monospace; font-size: 14px; line-height: 1.65; color: #2e2d2b">Antes da primeira pedra, existe uma atmosfera a ser revelada. César Miguel fundou a QeZar 3D Studio para traduzir projetos em espaços que já parecem habitados, onde a luz, a matéria e o silêncio são pensados com a mesma precisão da arquitetura.</p>
-      <div><a href="#projetos" style="display: inline-flex; align-items: center; justify-content: center; padding: 14px 26px; border: 1px solid #0a0a0a; color: #0a0a0a; white-space: nowrap; font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase">Ver projetos</a></div>
-    </div>
-    <p style="position: absolute; right: 20px; bottom: 28px; margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 10px; line-height: 1.6; letter-spacing: 0.08em; text-transform: uppercase; color: #2e2d2b">César Miguel — Fundador e diretor de arte</p>
-  </section>
+<section id="contato">
+  <div class="idx lbl qa d1"><b>04</b> <span data-t="contato">Contato</span></div>
+  <h2 class="big"><span class="qa d1" style="display:block" data-t="c1">Seu projeto</span><span class="qa d2" style="display:block" data-t="c2">merece ser</span><span class="qa d3" style="display:block" data-t="c3">visto antes.</span></h2>
+  <p class="qa d3" data-t="ctxt">Vamos conversar sobre o seu próximo projeto. Envie uma mensagem ou fale com a gente por e-mail.</p>
+  <ul class="ct qa d4">
+    <li><a href="mailto:cesar.qezarstudio@gmail.com"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="1.5" y="3.5" width="15" height="11"/><path d="M1.5 4l7.5 6 7.5-6"/></svg>cesar.qezarstudio@gmail.com</a></li>
+    <li><a href="https://wa.me/5513988295698" target="_blank" rel="noopener"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 1.8l2.6 3-1.4 2a9 9 0 0 0 5 5l2-1.4 3 2.6-1.3 2.4c-6.5.3-12.6-5.8-12.3-12.3z"/></svg>+55 (13) 98829-5698</a></li>
+    <li><a href="https://www.instagram.com/qezar.studio" target="_blank" rel="noopener"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="2" y="2" width="14" height="14" rx="4"/><circle cx="9" cy="9" r="3.2"/><circle cx="13.2" cy="4.8" r=".6" fill="currentColor"/></svg>@qezar.studio</a></li>
+  </ul>
+  <a href="https://wa.me/5513988295698" target="_blank" rel="noopener" class="btn lbl qa d5"><span data-t="agendar">Agendar conversa</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+</section>
+</main>
 
-  <!-- 03 PROJETOS -->
-  <section id="projetos" style="position: relative; height: 760px; overflow: hidden; background: #151515; color: #f2f1ee">
-    <sc-if value="{{ p1 }}" hint-placeholder-val="{{ true }}">
-      <img src="./img/p1-capa.jpg" alt="Casa Nogueira" style="position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover">
-    </sc-if>
-    <sc-if value="{{ p2 }}" hint-placeholder-val="{{ false }}">
-      <img src="./img/p2-capa.jpg" alt="AP. Aurora" style="position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover">
-    </sc-if>
-    <sc-if value="{{ p3 }}" hint-placeholder-val="{{ false }}">
-      <img src="./img/p3-capa.jpg" alt="AP. Dunas" style="position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover">
-    </sc-if>
-    <sc-if value="{{ p4 }}" hint-placeholder-val="{{ false }}">
-      <img src="./img/p4-capa.jpg" alt="Residência Blueinc" style="position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover">
-    </sc-if>
-    <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 220px; background: linear-gradient(180deg, rgba(10,10,10,0) 0%, rgba(10,10,10,0.65) 100%)"></div>
+<footer>
+  <div class="fl"><img src="./logo.webp" alt="QeZar"></div>
+  <div class="lbl" style="margin-top:6px" data-t="foot">3D Studio · desde 2021</div>
+  <div class="soc lbl"><a href="https://www.instagram.com/qezar.studio" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/in/qezarstudio" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.behance.net/qzarstudio" target="_blank" rel="noopener">Behance</a></div>
+  <small class="lbl" data-t="rights">© 2026 QeZar 3D Studio. Todos os direitos reservados.</small>
+</footer>
 
-    <button onClick="{{ prev }}" aria-label="Projeto anterior" style="position: absolute; left: 4px; top: 50%; transform: translateY(-50%); width: 64px; height: 96px; border: 0; background: none; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center"><span style="display: block; width: 22px; height: 22px; border-left: 1.5px solid #f2f1ee; border-top: 1.5px solid #f2f1ee; transform: rotate(-45deg)"></span></button>
-    <button onClick="{{ next }}" aria-label="Próximo projeto" style="position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 64px; height: 96px; border: 0; background: none; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center"><span style="display: block; width: 22px; height: 22px; border-left: 1.5px solid #f2f1ee; border-top: 1.5px solid #f2f1ee; transform: rotate(135deg)"></span></button>
-
-    <div style="position: absolute; left: 20px; right: 20px; bottom: 36px; display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: end; gap: 16px">
-      <span style="font-weight: 800; font-size: 28px; line-height: 0.9; letter-spacing: -0.045em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">
-        <sc-if value="{{ p1 }}" hint-placeholder-val="{{ true }}">Casa Nogueira</sc-if>
-        <sc-if value="{{ p2 }}" hint-placeholder-val="{{ false }}">AP. Aurora</sc-if>
-        <sc-if value="{{ p3 }}" hint-placeholder-val="{{ false }}">AP. Dunas</sc-if>
-        <sc-if value="{{ p4 }}" hint-placeholder-val="{{ false }}">Residência Blueinc</sc-if>
-      </span>
-      <div style="display: flex; align-items: center; gap: 20px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase">
-        <button onClick="{{ openDetail }}" style="border: 0; background: none; padding: 6px 0; cursor: pointer; color: #f2f1ee; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase">+ Informações</button>
-        <span>{{ counter }}</span>
-      </div>
-    </div>
-
-    <!-- Painel de informações -->
-    <sc-if value="{{ detail }}" hint-placeholder-val="{{ false }}">
-      <aside style="position: absolute; inset: 0; z-index: 4; box-sizing: border-box; padding: 24px 20px 28px; background: rgba(10,10,10,0.92); backdrop-filter: blur(14px); color: #f2f1ee; display: flex; flex-direction: column; gap: 28px; overflow: auto">
-        <button onClick="{{ closeDetail }}" aria-label="Fechar" style="align-self: flex-end; flex: none; width: 44px; height: 44px; margin: -14px -14px -44px 0; border: 0; background: none; padding: 0; cursor: pointer; position: relative"><span style="position: absolute; left: 11px; top: 21px; width: 22px; height: 1.5px; background: #f2f1ee; transform: rotate(45deg)"></span><span style="position: absolute; left: 11px; top: 21px; width: 22px; height: 1.5px; background: #f2f1ee; transform: rotate(-45deg)"></span></button>
-
-        <sc-if value="{{ p1 }}" hint-placeholder-val="{{ true }}">
-          <div style="display: flex; flex-direction: column; gap: 28px">
-            <h3 style="margin: 0; font-weight: 800; font-size: 32px; line-height: 0.92; letter-spacing: -0.045em; text-transform: uppercase">Casa Nogueira</h3>
-            <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; line-height: 1.75; color: #dcdad5">A integração entre estar e jantar combina a nobreza da madeira, a leveza das formas orgânicas e a presença marcante do cobogó, que adiciona textura e permeabilidade visual ao ambiente. A luz natural valoriza a paleta neutra e os materiais, criando uma atmosfera sofisticada, acolhedora e atemporal.</p>
-            <div style="display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px">
-              <img src="./img/p1-g1.jpg" alt="Casa Nogueira — imagem 1" style="grid-column: span 2; display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover">
-              <img src="./img/p1-g2.jpg" alt="Casa Nogueira — imagem 2" style="display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover">
-              <img src="./img/p1-g3.jpg" alt="Casa Nogueira — imagem 3" style="display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover">
-              <img src="./img/p1-g4.jpg" alt="Casa Nogueira — imagem 4" style="grid-column: span 2; display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover">
-            </div>
-          </div>
-        </sc-if>
-
-        <sc-if value="{{ p2 }}" hint-placeholder-val="{{ false }}">
-          <div style="display: flex; flex-direction: column; gap: 28px">
-            <h3 style="margin: 0; font-weight: 800; font-size: 32px; line-height: 0.92; letter-spacing: -0.045em; text-transform: uppercase">AP. Aurora</h3>
-            <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; line-height: 1.75; color: #dcdad5">O ambiente valoriza a conexão entre interior e paisagem, com amplas aberturas voltadas para o mar. A madeira natural, os tons neutros e o mobiliário de desenho atemporal compõem uma atmosfera sofisticada, onde a luz natural assume protagonismo.</p>
-            <div style="display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px">
-              <img src="./img/p2-g1.jpg" alt="AP. Aurora — imagem 1" style="grid-column: span 2; display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover">
-              <img src="./img/p2-g2.jpg" alt="AP. Aurora — imagem 2" style="display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover">
-              <img src="./img/p2-g3.jpg" alt="AP. Aurora — imagem 3" style="display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover">
-              <img src="./img/p2-g4.jpg" alt="AP. Aurora — imagem 4" style="grid-column: span 2; display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover">
-            </div>
-          </div>
-        </sc-if>
-
-        <sc-if value="{{ p3 }}" hint-placeholder-val="{{ false }}">
-          <div style="display: flex; flex-direction: column; gap: 28px">
-            <h3 style="margin: 0; font-weight: 800; font-size: 32px; line-height: 0.92; letter-spacing: -0.045em; text-transform: uppercase">AP. Dunas</h3>
-            <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; line-height: 1.75; color: #dcdad5">A integração entre estar e jantar combina madeira natural, texturas delicadas e tons neutros em uma composição atemporal. A iluminação indireta valoriza os materiais e reforça a atmosfera intimista, traduzindo uma estética contemporânea e sofisticada.</p>
-            <div style="display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px">
-              <img src="./img/p3-g1.jpg" alt="AP. Dunas — imagem 1" style="grid-column: span 2; display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover">
-              <img src="./img/p3-g2.jpg" alt="AP. Dunas — imagem 2" style="grid-column: span 2; display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover">
-              <img src="./img/p3-g3.jpg" alt="AP. Dunas — imagem 3" style="grid-column: span 2; display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover">
-            </div>
-          </div>
-        </sc-if>
-
-        <sc-if value="{{ p4 }}" hint-placeholder-val="{{ false }}">
-          <div style="display: flex; flex-direction: column; gap: 28px">
-            <h3 style="margin: 0; font-weight: 800; font-size: 32px; line-height: 0.92; letter-spacing: -0.045em; text-transform: uppercase">Residência Blueinc</h3>
-            <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; line-height: 1.75; color: #dcdad5">Estudo arquitetônico desenvolvido por Padovani Arquitetos, com uma proposta contemporânea que explora a integração entre arquitetura, paisagismo e lazer. A composição reúne volumes suspensos, madeira natural, pedra e amplas áreas de convivência conectadas à piscina.</p>
-            <div style="display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px">
-              <img src="./img/p4-g1.jpg" alt="Residência Blueinc — imagem 1" style="grid-column: span 2; display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover">
-              <img src="./img/p4-g2.jpg" alt="Residência Blueinc — imagem 2" style="display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover">
-              <img src="./img/p4-g3.jpg" alt="Residência Blueinc — imagem 3" style="display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover">
-              <img src="./img/p4-g4.jpg" alt="Residência Blueinc — imagem 4" style="grid-column: span 2; display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover">
-              <img src="./img/p4-g5.jpg" alt="Residência Blueinc — imagem 5" style="grid-column: span 2; display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover">
-            </div>
-          </div>
-        </sc-if>
-      </aside>
-    </sc-if>
-  </section>
-
-  <!-- 04 MAIS PROJETOS -->
-  <section style="position: relative; height: 300px; overflow: hidden; background: #0a0a0a">
-    <div style="position: absolute; left: 0; right: 0; top: -50%; height: 200%; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 4px; filter: blur(6px) brightness(0.55); transform: scale(1.04)">
-      <img src="./img/p1-capa.jpg" alt="" aria-hidden="true" style="display: block; width: 100%; height: 100%; object-fit: cover">
-      <img src="./img/p2-capa.jpg" alt="" aria-hidden="true" style="display: block; width: 100%; height: 100%; object-fit: cover">
-      <img src="./img/p3-capa.jpg" alt="" aria-hidden="true" style="display: block; width: 100%; height: 100%; object-fit: cover">
-      <img src="./img/p4-capa.jpg" alt="" aria-hidden="true" style="display: block; width: 100%; height: 100%; object-fit: cover">
-    </div>
-    <div style="position: absolute; inset: 0; background: linear-gradient(180deg, #0a0a0a 0%, rgba(10,10,10,0.35) 55%, rgba(10,10,10,0) 100%)"></div>
-    <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center">
-      <a href="https://www.behance.net/qzarstudio" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 14px; padding: 16px 30px; border: 1px solid #f2f1ee; color: #f2f1ee; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; background: rgba(10,10,10,0.25); backdrop-filter: blur(8px)">Ver mais projetos</a>
-    </div>
-  </section>
-
-  <!-- CONTATO -->
-  <footer id="contato" style="padding: 72px 20px 28px; border-top: 1px solid #222; display: flex; flex-direction: column; gap: 32px">
-    <h2 style="margin: 0; padding-bottom: 40px; border-bottom: 1px solid #2a2a2a; font-weight: 800; font-size: 32px; line-height: 0.9; letter-spacing: -0.05em; text-transform: uppercase; color: #f2f1ee"><span style="display: block">Seu projeto merece</span><span style="display: block; text-align: right">ser visto antes.</span></h2>
-    <div style="display: flex; flex-direction: column; gap: 14px">
-      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; line-height: 14px; letter-spacing: 0.06em; text-transform: uppercase; color: #8f8d88">E-mail</span>
-      <a href="mailto:cesar.qezarstudio@gmail.com" style="font-weight: 800; font-size: 22px; line-height: 1; letter-spacing: -0.05em; white-space: nowrap; color: #f2f1ee">cesar.qezarstudio@gmail.com</a>
-    </div>
-    <div style="display: flex; flex-direction: column; gap: 14px">
-      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; line-height: 14px; letter-spacing: 0.06em; text-transform: uppercase; color: #8f8d88">Telefone</span>
-      <a href="https://wa.me/5513988295698" target="_blank" rel="noopener" style="font-size: 18px; line-height: 1; color: #f2f1ee">+55 (13) 98829-5698</a>
-    </div>
-    <div style="display: flex; flex-direction: column; gap: 14px">
-      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; line-height: 14px; letter-spacing: 0.06em; text-transform: uppercase; color: #8f8d88">Redes</span>
-      <div style="display: flex; gap: 24px; font-size: 18px; line-height: 1">
-        <a href="https://www.instagram.com/qezar.studio" target="_blank" rel="noopener" style="color: #f2f1ee">Instagram</a>
-        <a href="https://www.linkedin.com/in/qezarstudio" target="_blank" rel="noopener" style="color: #f2f1ee">LinkedIn</a>
-        <a href="https://www.behance.net/qzarstudio" target="_blank" rel="noopener" style="color: #f2f1ee">Behance</a>
-      </div>
-    </div>
-    <div style="margin: 8px -20px 0; padding: 20px 20px 0; border-top: 1px solid #2a2a2a; display: flex; flex-direction: column; align-items: flex-start; gap: 24px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: #8f8d88">
-      <span style="display: flex; align-items: center; gap: 10px; white-space: nowrap"><span>© 2026</span><img src="./img/logo.webp" alt="QeZar" style="display: block; height: 72px; width: auto; margin: -24px -14px -24px -10px; filter: invert(1)"><span>3D Studio</span></span>
-      <nav style="display: flex; flex-wrap: wrap; gap: 20px">
-        <a href="#estudio" style="color: #f2f1ee">Estúdio</a>
-        <a href="#projetos" style="color: #f2f1ee">Projetos</a>
-        <a href="https://wa.me/5513988295698" target="_blank" rel="noopener" style="color: #f2f1ee">Agendar conversa</a>
-      </nav>
-      <a href="#inicio" style="display: inline-flex; align-items: center; justify-content: center; padding: 11px 20px; border: 1px solid #f2f1ee; color: #f2f1ee; white-space: nowrap">Voltar ao topo</a>
-    </div>
-  </footer>
-  <nav aria-label="Versão do site" style="position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 30; display: flex; border: 1px solid #f2f1ee; background: rgba(10,10,10,0.6); backdrop-filter: blur(10px); font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap">
-    <a href="index.html" style="padding: 12px 18px; color: #f2f1ee">Site PC</a>
-    <a href="celular.html" aria-current="page" style="padding: 12px 18px; background: #f2f1ee; color: #0a0a0a">Site celular</a>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="top"><a href="#inicio" class="logo"><img src="./logo.webp" alt="QeZar"><span>3D Studio</span></a><button type="button" class="x" id="closeMenu" data-aria="aClose"><i></i><i></i></button></div>
+  <nav>
+    <a href="#estudio" data-t="estudio">Estúdio</a>
+    <a href="#projetos" data-t="projetosM">Projetos</a>
+    <a href="https://www.behance.net/qzarstudio" target="_blank" rel="noopener">Behance</a>
   </nav>
+  <div class="bot lbl">
+    <a href="mailto:cesar.qezarstudio@gmail.com">cesar.qezarstudio@gmail.com</a>
+    <a href="https://wa.me/5513988295698" target="_blank" rel="noopener">+55 (13) 98829-5698</a>
+    <small data-t="rights">© 2026 QeZar 3D Studio. Todos os direitos reservados.</small>
+  </div>
 </div>
-</x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":3460}}'>
-class Component extends DCLogic {
-  state = { pi: 0, detail: false, menu: false };
-  renderVals() {
-    const n = 4, pi = this.state.pi;
-    const go = d => () => this.setState({ pi: ((pi + d) % n + n) % n, detail: false });
-    return {
-      p1: pi === 0, p2: pi === 1, p3: pi === 2, p4: pi === 3,
-      counter: '0' + (pi + 1) + ' / 04',
-      prev: go(-1), next: go(1),
-      detail: this.state.detail,
-      openDetail: () => this.setState({ detail: true }),
-      closeDetail: () => this.setState({ detail: false }),
-      menuOpen: this.state.menu,
-      openMenu: () => this.setState({ menu: true }),
-      closeMenu: () => this.setState({ menu: false })
-    };
-  }
+
+<div class="det" id="det" role="dialog" aria-modal="true" aria-labelledby="detT">
+  <div class="dh"><span class="lbl" id="detN">001</span><button type="button" class="x" id="closeDet" data-aria="aClose"><i></i><i></i></button></div>
+  <div class="db">
+    <h2 class="big" id="detT"></h2>
+    <p id="detD"></p>
+    <div class="gal" id="detG"></div>
+    <button type="button" class="nx lbl" id="detNext" style="width:100%"><span><span data-t="prox">Próximo projeto</span> — <span id="detNextN"></span></span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button>
+  </div>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true"><img id="lbImg" alt=""><button type="button" class="x" id="closeLb" data-aria="aClose"><i></i><i></i></button><div class="c lbl" id="lbC"></div></div>
+
+<script>
+(function(){
+var V='20261129m1';
+var D={"proj-1": {"name": "Aram 105", "pt": "A integração entre estar e jantar combina a nobreza da madeira, a leveza das formas orgânicas e a presença marcante do cobogó, que adiciona textura e permeabilidade visual ao ambiente. A luz natural valoriza a paleta neutra e os materiais, criando uma atmosfera sofisticada, acolhedora e atemporal.", "en": "Living and dining flow together, pairing the richness of wood with the lightness of organic forms and the bold presence of the cobogó screen, which brings texture and visual permeability to the space. Natural light draws out the neutral palette and materials, creating an atmosphere that is refined, warm and timeless.", "es": "La integración entre sala y comedor combina la nobleza de la madera, la ligereza de las formas orgánicas y la presencia rotunda de la celosía cerámica, que aporta textura y permeabilidad visual al espacio. La luz natural realza la paleta neutra y los materiales, creando una atmósfera sofisticada, acogedora y atemporal."}, "proj-2": {"name": "Ondera", "pt": "Torre residencial à beira da Baía de Biscayne, em Miami, com referência ao Aston Martin Residences. A silhueta esbelta se curva suavemente até o topo, e os balcões contínuos em branco desenham linhas de luz e sombra ao longo de toda a fachada. Vista do mar, da rua ou do céu, a Ondera assume presença escultórica no skyline e une arquitetura, paisagem tropical e a vida à beira d’água.", "en": "A residential tower on Biscayne Bay, Miami, referencing the Aston Martin Residences. Its slender silhouette curves gently toward the top, while continuous white balconies trace lines of light and shadow across the entire façade. Seen from the water, the street or the sky, Ondera takes on a sculptural presence on the skyline, bringing together architecture, tropical landscape and waterfront living.", "es": "Torre residencial frente a la Bahía de Biscayne, en Miami, con referencia al Aston Martin Residences. Su silueta esbelta se curva suavemente hasta la cima, y los balcones continuos en blanco dibujan líneas de luz y sombra a lo largo de toda la fachada. Vista desde el mar, la calle o el cielo, Ondera adquiere una presencia escultórica en el skyline y une arquitectura, paisaje tropical y la vida frente al agua."}, "proj-3": {"name": "Euclydes 202", "pt": "Estar, jantar e cozinha se integram em um único gesto: marcenaria em madeira natural, couro caramelo e tons de areia compõem um apartamento de convívio fluido. Os pendentes em fibra natural marcam o eixo da mesa, enquanto a luz filtrada pelas cortinas e a iluminação embutida revelam cada textura, criando uma atmosfera acolhedora, contemporânea e atemporal.", "en": "Living, dining and kitchen come together in a single gesture: natural wood joinery, caramel leather and sand tones shape an apartment made for easy, flowing living. Natural-fiber pendants mark the axis of the table, while light filtered through sheer curtains and recessed lighting reveal every texture, creating an atmosphere that is warm, contemporary and timeless.", "es": "Sala, comedor y cocina se integran en un solo gesto: carpintería en madera natural, cuero caramelo y tonos arena componen un departamento de convivencia fluida. Las lámparas de fibra natural marcan el eje de la mesa, mientras la luz filtrada por las cortinas y la iluminación empotrada revelan cada textura, creando una atmósfera acogedora, contemporánea y atemporal."}, "proj-4": {"name": "Willenn & Enverlen", "pt": "Duas torres curvas no coração de Las Vegas, com referência ao Encore Las Vegas. Willenn e Enverlen se erguem lado a lado como lâminas de vidro escuro, contornadas por frisos de luz que desenham cada pavimento contra o céu noturno. Do alto, da rua ou da borda da piscina infinita, o conjunto transforma a noite do deserto em cenário: uma arquitetura de presença marcante, feita para ser vista e vivida depois que o sol se põe.", "en": "Two curved towers in the heart of Las Vegas, referencing Encore Las Vegas. Willenn and Enverlen rise side by side like blades of dark glass, outlined by bands of light that trace every floor against the night sky. From above, from the street or from the edge of the infinity pool, the ensemble turns the desert night into a stage: architecture with a striking presence, made to be seen and lived after the sun goes down.", "es": "Dos torres curvas en el corazón de Las Vegas, con referencia al Encore Las Vegas. Willenn y Enverlen se elevan lado a lado como láminas de vidrio oscuro, contorneadas por franjas de luz que dibujan cada piso contra el cielo nocturno. Desde lo alto, desde la calle o desde el borde de la piscina infinita, el conjunto convierte la noche del desierto en escenario: una arquitectura de presencia contundente, hecha para ser vista y vivida después de que se pone el sol."}};
+var P=[
+ {id:'proj-3',n:'001',cover:'web-p3-capa.jpg',tp:'tEucl',g:[['web-p3-1.jpg','w'],['web-p3-2.jpg','w'],['web-p3-3.jpg',''],['web-p3-4.jpg',''],['web-p3-5.jpg','w']]},
+ {id:'proj-2',n:'002',cover:'web-p2-capa.jpg',tp:'tOnd',g:[['web-p2-1.jpg','w'],['web-p2-2.jpg',''],['web-p2-3.jpg',''],['web-p2-4.jpg',''],['web-p2-5.jpg','']]},
+ {id:'proj-1',n:'003',cover:'web-p1-capa.jpg',tp:'tAram',g:[['web-p1-1.jpg','w'],['web-p1-4.jpg',''],['web-p1-3.jpg',''],['web-p1-2.jpg','w']]},
+ {id:'proj-4',n:'004',cover:'web-p4-capa.jpg',tp:'tWill',g:[['web-p4-1.jpg','w'],['web-p4-2.jpg',''],['web-p4-3.jpg',''],['web-p4-4.jpg',''],['web-p4-5.jpg','']]}
+];
+var T={
+ PT:{h1a:'O futuro,',h1b:'revelado',h1c:'em cada',h1d:'detalhe.',sub:'Imagens de arquitetura com o rigor da fotografia e a emoção do cinema.',ver:'Ver projetos',since1:'Visualização 3D',since2:'fotorrealista',since3:'desde 2021',estudio:'Estúdio',h2a:'Cada imagem,',h2b:'uma história.',est:'Antes da primeira pedra, existe uma atmosfera a ser revelada. César Miguel fundou a QeZar 3D Studio para traduzir projetos em espaços que já parecem habitados, onde a luz, a matéria e o silêncio são pensados com a mesma precisão da arquitetura.',cap:'César Miguel — Fundador e diretor de arte',projetos:'Projetos selecionados',projetosM:'Projetos',mais:'Ver mais projetos',contato:'Contato',c1:'Seu projeto',c2:'merece ser',c3:'visto antes.',ctxt:'Vamos conversar sobre o seu próximo projeto. Envie uma mensagem ou fale com a gente por e-mail.',agendar:'Agendar conversa',foot:'3D Studio · desde 2021',rights:'© 2026 QeZar 3D Studio. Todos os direitos reservados.',prox:'Próximo projeto',tEucl:'Interiores',tOnd:'Torre residencial · Miami',tAram:'Interiores',tWill:'Torres residenciais · Las Vegas',aLang:'Idioma',aClose:'Fechar',aDown:'Ir para o estúdio',aHero:'Residência Blueinc — visualização 3D fotorrealista',aEst:'César Miguel, fundador da QeZar 3D Studio',img:'imagem',open:'Ver detalhes de'},
+ EN:{h1a:'The future,',h1b:'revealed',h1c:'in every',h1d:'detail.',sub:'Architectural visualization with the precision of photography and the emotion of cinema.',ver:'Explore projects',since1:'Photorealistic',since2:'3D visualization',since3:'since 2021',estudio:'Studio',h2a:'Every image,',h2b:'tells a story.',est:'Before the first stone is laid, there is an atmosphere waiting to be revealed. César Miguel founded QeZar 3D Studio to turn designs into spaces that already feel lived in, where light, materials and silence are crafted with the same precision as the architecture itself.',cap:'César Miguel — Founder & Art Director',projetos:'Selected projects',projetosM:'Projects',mais:'See more work',contato:'Contact',c1:'Your project',c2:'deserves to be',c3:'seen first.',ctxt:"Let's talk about your next project. Send us a message or reach out by email.",agendar:'Book a call',foot:'3D Studio · since 2021',rights:'© 2026 QeZar 3D Studio. All rights reserved.',prox:'Next project',tEucl:'Interiors',tOnd:'Residential tower · Miami',tAram:'Interiors',tWill:'Residential towers · Las Vegas',aLang:'Language',aClose:'Close',aDown:'Go to the studio',aHero:'Blueinc Residence — photorealistic 3D visualization',aEst:'César Miguel, founder of QeZar 3D Studio',img:'image',open:'View details of'},
+ ES:{h1a:'El futuro,',h1b:'revelado',h1c:'en cada',h1d:'detalle.',sub:'Imágenes de arquitectura con la precisión de la fotografía y la emoción del cine.',ver:'Ver proyectos',since1:'Visualización 3D',since2:'fotorrealista',since3:'desde 2021',estudio:'Estudio',h2a:'Cada imagen,',h2b:'una historia.',est:'Antes de la primera piedra, hay una atmósfera por descubrir. César Miguel fundó QeZar 3D Studio para convertir proyectos en espacios que ya parecen habitados, donde la luz, la materia y el silencio se trabajan con la misma precisión que la arquitectura.',cap:'César Miguel — Fundador y director de arte',projetos:'Proyectos seleccionados',projetosM:'Proyectos',mais:'Ver más proyectos',contato:'Contacto',c1:'Su proyecto',c2:'merece',c3:'verse antes.',ctxt:'Hablemos de su próximo proyecto. Envíenos un mensaje o escríbanos por correo.',agendar:'Agendar reunión',foot:'3D Studio · desde 2021',rights:'© 2026 QeZar 3D Studio. Todos los derechos reservados.',prox:'Siguiente proyecto',tEucl:'Interiores',tOnd:'Torre residencial · Miami',tAram:'Interiores',tWill:'Torres residenciales · Las Vegas',aLang:'Idioma',aClose:'Cerrar',aDown:'Ir al estudio',aHero:'Residencia Blueinc — visualización 3D fotorrealista',aEst:'César Miguel, fundador de QeZar 3D Studio',img:'imagen',open:'Ver detalles de'}
+};
+var lang='PT',cur=0,$=function(id){return document.getElementById(id)};
+var arrow='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>';
+function L(k){return T[lang][k]}
+function desc(p){var d=D[p.id];return lang==='EN'?d.en:lang==='ES'?d.es:d.pt}
+function src(f){return './projetos/'+f+'?v='+V}
+function cards(){
+ var h='';P.forEach(function(p,i){var nm=D[p.id].name;h+='<button type="button" class="card qa" data-i="'+i+'" aria-label="'+L('open')+' '+nm+'"><div class="im"><img src="'+src(p.cover)+'" alt="" loading="lazy" decoding="async"></div><div class="row"><div><div class="n mono">'+p.n+'</div><h3>'+nm+'</h3><div class="t lbl">'+L(p.tp)+'</div></div><span class="circ">'+arrow+'</span></div></button>'});
+ $('cards').innerHTML=h;
+ [].forEach.call(document.querySelectorAll('.card'),function(c){c.addEventListener('click',function(){openDet(+c.getAttribute('data-i'))})});
+ obs();
 }
+function apply(){
+ document.documentElement.lang={PT:'pt-BR',EN:'en',ES:'es'}[lang];
+ [].forEach.call(document.querySelectorAll('[data-t]'),function(e){e.textContent=L(e.getAttribute('data-t'))});
+ [].forEach.call(document.querySelectorAll('[data-aria]'),function(e){e.setAttribute('aria-label',L(e.getAttribute('data-aria')))});
+ [].forEach.call(document.querySelectorAll('[data-alt]'),function(e){e.setAttribute('alt',L(e.getAttribute('data-alt')))});
+ $('langCur').textContent=lang;
+ $('langList').innerHTML=['PT','EN','ES'].filter(function(c){return c!==lang}).map(function(c){return '<li><button type="button" class="lbl" data-l="'+c+'">'+c+'</button></li>'}).join('');
+ cards();
+ if($('det').classList.contains('open'))fillDet();
+}
+var langBox=$('lang');
+langBox.querySelector('button').addEventListener('click',function(e){e.stopPropagation();var o=langBox.classList.toggle('open');this.setAttribute('aria-expanded',o)});
+$('langList').addEventListener('click',function(e){var b=e.target.closest('[data-l]');if(!b)return;lang=b.getAttribute('data-l');langBox.classList.remove('open');apply();try{localStorage.setItem('qzLang',lang)}catch(_){}});
+document.addEventListener('click',function(e){if(!langBox.contains(e.target))langBox.classList.remove('open')});
+// menu
+function lock(on){document.body.classList.toggle('lock',on)}
+$('openMenu').addEventListener('click',function(){$('menu').classList.add('open');lock(true)});
+$('closeMenu').addEventListener('click',function(){$('menu').classList.remove('open');lock(false)});
+// anchors without hash
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();var id=a.getAttribute('href').slice(1),t=$(id);$('menu').classList.remove('open');lock(false);if(id==='estudio'&&t)replay(t);setTimeout(function(){if(t&&id!=='inicio')window.scrollTo({top:t.getBoundingClientRect().top+scrollY-56,behavior:'smooth'});else window.scrollTo({top:0,behavior:'smooth'})},40)});
+// detail
+function fillDet(){var p=P[cur],nm=D[p.id].name;$('detN').textContent=p.n+' / 004';$('detT').textContent=nm;$('detD').textContent=desc(p);
+ $('detG').innerHTML=p.g.map(function(g,k){return '<img class="'+g[1]+'" src="'+src(g[0])+'" alt="'+nm+' — '+L('img')+' '+(k+1)+'" loading="lazy" decoding="async" data-k="'+k+'">'}).join('');
+ $('detNextN').textContent=D[P[(cur+1)%P.length].id].name;}
+function openDet(i){cur=i;fillDet();$('det').scrollTop=0;$('det').classList.add('open');lock(true)}
+$('closeDet').addEventListener('click',function(){$('det').classList.remove('open');lock(false)});
+$('detNext').addEventListener('click',function(){cur=(cur+1)%P.length;fillDet();$('det').scrollTo({top:0,behavior:'smooth'})});
+// lightbox
+var lbK=0;function lbShow(){var g=P[cur].g;$('lbImg').src=src(g[lbK][0].replace('web-',''));$('lbImg').alt=D[P[cur].id].name;$('lbC').textContent=String(lbK+1).padStart(2,'0')+' / '+String(g.length).padStart(2,'0')}
+$('detG').addEventListener('click',function(e){var im=e.target.closest('img');if(!im)return;lbK=+im.getAttribute('data-k');lbShow();$('lb').classList.add('open')});
+$('closeLb').addEventListener('click',function(e){e.stopPropagation();$('lb').classList.remove('open')});
+var tx=null;$('lb').addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
+$('lb').addEventListener('touchend',function(e){if(tx==null)return;var dx=e.changedTouches[0].clientX-tx;tx=null;var n=P[cur].g.length;if(Math.abs(dx)>40){lbK=(lbK+(dx<0?1:-1)+n)%n;lbShow()}});
+$('lb').addEventListener('click',function(e){if(e.target===this)this.classList.remove('open')});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){if($('lb').classList.contains('open'))$('lb').classList.remove('open');else{$('det').classList.remove('open');$('menu').classList.remove('open');lock(false)}}});
+// reveal
+var io;function obs(){if(!('IntersectionObserver' in window)){[].forEach.call(document.querySelectorAll('section,.card'),function(s){s.classList.add('on')});return}
+ if(!io)io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('on');io.unobserve(en.target)}})},{threshold:.15});
+ [].forEach.call(document.querySelectorAll('#estudio,#projetos,#contato,.card'),function(s){if(!s.classList.contains('on'))io.observe(s)});}
+function replay(t){t.classList.remove('on');void t.offsetHeight;setTimeout(function(){io&&io.observe(t)},350)}
+// init
+try{var sl=localStorage.getItem('qzLang');if(sl&&T[sl])lang=sl}catch(_){}
+apply();
+window.scrollTo(0,0);window.addEventListener('load',function(){window.scrollTo(0,0)});
+requestAnimationFrame(function(){requestAnimationFrame(function(){$('inicio').classList.add('on')})});
+})();
 </script>
 </body>
 </html>
