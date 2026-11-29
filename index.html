@@ -147,7 +147,7 @@ a:hover{color:#b9b7b1;}
     <div onTouchStart="{{ pTs }}" onTouchEnd="{{ pTe }}" style="position:absolute;inset:0;overflow:hidden;background:#151515;">
       <div style="display:flex;height:100%;position:relative;">
         <sc-for list="{{ projects }}" as="p" hint-placeholder-count="4">
-          <div onClick="{{ openDetail }}" role="button" aria-label="{{ p.aCover }}" style="position:absolute;inset:0;overflow:hidden;cursor:pointer;transform:translateX({{ p.tx }});transition:{{ p.tr }};">
+          <div onClick="{{ openDetail }}" onMouseMove="{{ pMove }}" role="button" aria-label="{{ p.aCover }}" style="position:absolute;inset:0;overflow:hidden;cursor:pointer;transform:translateX({{ p.tx }});transition:{{ p.tr }};">
             <div style="position:absolute;inset:0;pointer-events:none;transform:scale({{ p.sc }});transition:transform 1.4s cubic-bezier(.7,0,.2,1);">
               <image-slot id="{{ p.id }}" shape="rect" placeholder="{{ p.ph }}"></image-slot><div style="position:absolute;inset:0;pointer-events:none;background-image:{{ p.bgC }};background-size:cover;background-position:center;"></div>
             </div>
@@ -492,7 +492,8 @@ class Component extends DCLogic {
       infoTr: this.state.projIn && this.state.infoOn ? 'opacity 1s cubic-bezier(.2,.7,.2,1) .15s, transform 1.2s cubic-bezier(.2,.7,.2,1) .15s' : 'opacity .45s ease, transform .45s ease',
       ctrlOp: this.state.projIn ? 1 : 0, ctrlY: this.state.projIn ? 0 : 40,
       prev: () => this.goProj(-1), next: () => this.goProj(1),
-      openDetail: () => { this.asideTop(); this.setState({ detail: true }); },
+      openDetail: e => { const r = e && e.currentTarget && e.currentTarget.getBoundingClientRect(); if (r && r.width) { const f = (e.clientX - r.left) / r.width; if (f < 0.115) { this.goProj(-1); return; } if (f > 0.91) { this.goProj(1); return; } } this.asideTop(); this.setState({ detail: true }); },
+      pMove: e => { const el = e.currentTarget; const r = el.getBoundingClientRect(); const f = (e.clientX - r.left) / r.width; el.style.cursor = f < 0.115 ? 'w-resize' : f > 0.91 ? 'e-resize' : 'pointer'; },
       closeDetail: e => { if (e) e.stopPropagation(); this.setState({ detail: false }); },
       toggleDetail: e => { if (e) e.stopPropagation(); if (!this.state.detail) this.asideTop(); this.setState(s => ({ detail: !s.detail })); },
       detailLabel: (this.state.detail ? '− ' : '+ ') + { PT: 'Informações', EN: 'Details', ES: 'Información' }[lang],
