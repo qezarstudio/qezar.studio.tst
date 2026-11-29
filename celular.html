@@ -25,7 +25,11 @@ img{display:block;max-width:100%}
 .hdr{position:fixed;top:0;left:0;right:0;z-index:30;padding:calc(8px + env(safe-area-inset-top)) var(--sx) 8px;display:flex;align-items:center;justify-content:space-between;color:var(--dk);background:rgba(238,238,236,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .hdr::after{content:"";position:absolute;left:var(--sx);right:var(--sx);bottom:0;height:1px;background:rgba(10,10,10,.14)}
 .logo{display:flex;align-items:flex-end;gap:8px}
-.logo img{height:60px;width:auto;margin:-22px -14px -22px -10px}
+.logo img{height:60px;width:auto;margin:-22px -14px -22px -10px;transition:filter .4s}
+.hdr{transition:color .4s,background .4s}
+.hdr.ov{color:var(--lt);background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+.hdr.ov::after{background:rgba(242,241,238,.25)}
+.hdr.ov .logo img{filter:invert(1)}
 .logo span{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.08em;text-transform:uppercase;position:relative;top:-7px}
 .hr{display:flex;align-items:center;gap:4px}
 .hc{display:inline-flex;align-items:center;min-height:34px;padding:8px 10px;border:1px solid currentColor;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;margin-right:2px}
@@ -40,11 +44,11 @@ section{position:relative}
 #inicio{height:var(--vh,100svh);min-height:560px;overflow:hidden;padding:96px var(--sx) 0}
 #inicio .ph{position:absolute;inset:0;overflow:hidden}
 #inicio .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;transform-origin:50% 40%}
-#inicio .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(238,238,236,.92) 0%,rgba(238,238,236,.82) 38%,rgba(238,238,236,.62) 56%,rgba(238,238,236,0) 72%,rgba(10,10,10,0) 80%,rgba(10,10,10,.45) 100%)}
-#inicio .tx{position:relative;z-index:2}
+#inicio .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.62) 0%,rgba(10,10,10,.42) 50%,rgba(10,10,10,.12) 70%,rgba(10,10,10,.55) 100%)}
+#inicio .tx{position:relative;z-index:2;color:var(--lt);text-shadow:0 1px 14px rgba(0,0,0,.45)}
 #inicio h1{font-size:clamp(58px,18.5vw,86px)}
-#inicio .sub{margin:18px 0 0;max-width:260px;font-family:'IBM Plex Mono',monospace;font-size:11px;line-height:1.55;letter-spacing:.04em;text-transform:uppercase;color:#2e2d2b}
-#inicio .btn{margin-top:20px}
+#inicio .sub{margin:18px 0 0;max-width:260px;font-family:'IBM Plex Mono',monospace;font-size:11px;line-height:1.55;letter-spacing:.04em;text-transform:uppercase;color:#e4e2dd}
+#inicio .btn{margin-top:20px;color:var(--lt);text-shadow:none}
 #inicio .since{position:absolute;right:var(--sx);bottom:calc(26px + env(safe-area-inset-bottom));z-index:2;color:var(--lt);text-align:right;line-height:1.6;font-size:10px;text-shadow:0 1px 10px rgba(0,0,0,.35)}
 #estudio{height:var(--vh,100svh);display:flex;flex-direction:column;padding:calc(84px + env(safe-area-inset-top)) var(--sx) calc(20px + env(safe-area-inset-bottom))}
 #estudio h2{font-size:clamp(40px,12.2vw,60px);flex:none}
@@ -121,7 +125,7 @@ body.lock{overflow:hidden}
 </style>
 </head>
 <body>
-<header class="hdr" id="hdr">
+<header class="hdr ov" id="hdr">
   <a href="#inicio" class="logo" aria-label="QeZar 3D Studio"><img src="./logo.webp" alt="QeZar"><span>3D Studio</span></a>
   <div class="hr">
     <a href="#contato" class="hc" data-t="contato">Contato</a>
@@ -131,7 +135,7 @@ body.lock{overflow:hidden}
 </header>
 <main>
 <section id="inicio">
-  <div class="ph"><img class="qimg" id="heroImg" src="./mobile/m-capa.jpg?v=20261129m4" alt="" data-alt="aHero" decoding="async"></div>
+  <div class="ph"><img class="qimg" id="heroImg" src="./mobile/m-capa.jpg?v=20261129m5" alt="" data-alt="aHero" decoding="async"></div>
   <div class="tx" data-fade>
     <h1 class="big"><span class="qa d1" style="display:block" data-t="h1a">O futuro,</span><span class="qa d2" style="display:block" data-t="h1b">revelado</span><span class="qa d3" style="display:block" data-t="h1c">em cada</span><span class="qa d4" style="display:block" data-t="h1d">detalhe.</span></h1>
     <p class="sub qa d4" data-t="subS">Imagens de arquitetura com o rigor da fotografia e a emoção do cinema.</p>
@@ -143,7 +147,7 @@ body.lock{overflow:hidden}
   <h2 class="big" data-fade><span class="qa d1" style="display:block" data-t="h2a">Cada imagem,</span><span class="qa d2" style="display:block" data-t="h2b">uma história.</span></h2>
   <p class="qa d3" data-t="est">Antes da primeira pedra, existe uma atmosfera a ser revelada. César Miguel fundou a QeZar 3D Studio para traduzir projetos em espaços que já parecem habitados, onde a luz, a matéria e o silêncio são pensados com a mesma precisão da arquitetura.</p>
   <a href="#projetos" class="btn qa d4" data-t="ver">Ver projetos</a>
-  <div class="ph2 qa d4"><img src="./mobile/m-estudio.jpg?v=20261129m4" alt="" data-alt="aEst" loading="lazy" decoding="async"></div>
+  <div class="ph2 qa d4"><img src="./mobile/m-estudio.jpg?v=20261129m5" alt="" data-alt="aEst" loading="lazy" decoding="async"></div>
   <div class="cap lbl qa d5" data-t="cap">César Miguel — Fundador e diretor de arte</div>
 </section>
 <section id="projetos">
@@ -198,7 +202,7 @@ body.lock{overflow:hidden}
 </div>
 <script>
 (function(){
-var V='20261129m4';
+var V='20261129m5';
 var D={"proj-1": {"name": "Aram 105", "pt": "A integração entre estar e jantar combina a nobreza da madeira, a leveza das formas orgânicas e a presença marcante do cobogó, que adiciona textura e permeabilidade visual ao ambiente. A luz natural valoriza a paleta neutra e os materiais, criando uma atmosfera sofisticada, acolhedora e atemporal.", "en": "Living and dining flow together, pairing the richness of wood with the lightness of organic forms and the bold presence of the cobogó screen, which brings texture and visual permeability to the space. Natural light draws out the neutral palette and materials, creating an atmosphere that is refined, warm and timeless.", "es": "La integración entre sala y comedor combina la nobleza de la madera, la ligereza de las formas orgánicas y la presencia rotunda de la celosía cerámica, que aporta textura y permeabilidad visual al espacio. La luz natural realza la paleta neutra y los materiales, creando una atmósfera sofisticada, acogedora y atemporal."}, "proj-2": {"name": "Ondera", "pt": "Torre residencial à beira da Baía de Biscayne, em Miami, com referência ao Aston Martin Residences. A silhueta esbelta se curva suavemente até o topo, e os balcões contínuos em branco desenham linhas de luz e sombra ao longo de toda a fachada. Vista do mar, da rua ou do céu, a Ondera assume presença escultórica no skyline e une arquitetura, paisagem tropical e a vida à beira d’água.", "en": "A residential tower on Biscayne Bay, Miami, referencing the Aston Martin Residences. Its slender silhouette curves gently toward the top, while continuous white balconies trace lines of light and shadow across the entire façade. Seen from the water, the street or the sky, Ondera takes on a sculptural presence on the skyline, bringing together architecture, tropical landscape and waterfront living.", "es": "Torre residencial frente a la Bahía de Biscayne, en Miami, con referencia al Aston Martin Residences. Su silueta esbelta se curva suavemente hasta la cima, y los balcones continuos en blanco dibujan líneas de luz y sombra a lo largo de toda la fachada. Vista desde el mar, la calle o el cielo, Ondera adquiere una presencia escultórica en el skyline y une arquitectura, paisaje tropical y la vida frente al agua."}, "proj-3": {"name": "Euclydes 202", "pt": "Estar, jantar e cozinha se integram em um único gesto: marcenaria em madeira natural, couro caramelo e tons de areia compõem um apartamento de convívio fluido. Os pendentes em fibra natural marcam o eixo da mesa, enquanto a luz filtrada pelas cortinas e a iluminação embutida revelam cada textura, criando uma atmosfera acolhedora, contemporânea e atemporal.", "en": "Living, dining and kitchen come together in a single gesture: natural wood joinery, caramel leather and sand tones shape an apartment made for easy, flowing living. Natural-fiber pendants mark the axis of the table, while light filtered through sheer curtains and recessed lighting reveal every texture, creating an atmosphere that is warm, contemporary and timeless.", "es": "Sala, comedor y cocina se integran en un solo gesto: carpintería en madera natural, cuero caramelo y tonos arena componen un departamento de convivencia fluida. Las lámparas de fibra natural marcan el eje de la mesa, mientras la luz filtrada por las cortinas y la iluminación empotrada revelan cada textura, creando una atmósfera acogedora, contemporánea y atemporal."}, "proj-4": {"name": "Willenn & Enverlen", "pt": "Duas torres curvas no coração de Las Vegas, com referência ao Encore Las Vegas. Willenn e Enverlen se erguem lado a lado como lâminas de vidro escuro, contornadas por frisos de luz que desenham cada pavimento contra o céu noturno. Do alto, da rua ou da borda da piscina infinita, o conjunto transforma a noite do deserto em cenário: uma arquitetura de presença marcante, feita para ser vista e vivida depois que o sol se põe.", "en": "Two curved towers in the heart of Las Vegas, referencing Encore Las Vegas. Willenn and Enverlen rise side by side like blades of dark glass, outlined by bands of light that trace every floor against the night sky. From above, from the street or from the edge of the infinity pool, the ensemble turns the desert night into a stage: architecture with a striking presence, made to be seen and lived after the sun goes down.", "es": "Dos torres curvas en el corazón de Las Vegas, con referencia al Encore Las Vegas. Willenn y Enverlen se elevan lado a lado como láminas de vidrio oscuro, contorneadas por franjas de luz que dibujan cada piso contra el cielo nocturno. Desde lo alto, desde la calle o desde el borde de la piscina infinita, el conjunto convierte la noche del desierto en escenario: una arquitectura de presencia contundente, hecha para ser vista y vivida después de que se pone el sol."}};
 var P=[
  {id:'proj-3',cover:'web-p3-capa.jpg',g:[['web-p3-1.jpg','w'],['web-p3-2.jpg','w'],['web-p3-3.jpg',''],['web-p3-4.jpg',''],['web-p3-5.jpg','w']]},
@@ -255,7 +259,8 @@ var tx=null;$('lb').addEventListener('touchstart',function(e){tx=e.touches[0].cl
 $('lb').addEventListener('touchend',function(e){if(tx==null)return;var dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>40)lbStep(dx<0?1:-1)});
 $('lb').addEventListener('click',function(e){if(e.target===this)this.classList.remove('open')});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){if($('lb').classList.contains('open'))$('lb').classList.remove('open');else{$('det').classList.remove('open');$('menu').classList.remove('open');lock(false)}}});
-function hc(){}
+var hdr=$('hdr');function hc(){hdr.classList.toggle('ov',$('inicio').getBoundingClientRect().bottom>60)}
+window.addEventListener('scroll',hc,{passive:true});
 window.addEventListener('scroll',hc,{passive:true});
 var io;function obs(){if(!('IntersectionObserver' in window)){[].forEach.call(document.querySelectorAll('section,.card'),function(s){s.classList.add('on')});return}
  if(!io)io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('on');io.unobserve(en.target)}})},{threshold:.15});
