@@ -49,12 +49,12 @@ section{position:relative}
 #inicio h1{font-size:clamp(58px,18.5vw,86px)}
 #inicio .sub{margin:18px 0 0;max-width:260px;font-family:'IBM Plex Mono',monospace;font-size:11px;line-height:1.55;letter-spacing:.04em;text-transform:uppercase;color:#e4e2dd}
 #inicio .btn{margin-top:20px;color:var(--lt);text-shadow:none}
-#inicio .since{position:absolute;right:var(--sx);bottom:calc(26px + env(safe-area-inset-bottom));z-index:2;color:var(--lt);text-align:right;line-height:1.6;font-size:10px;text-shadow:0 1px 10px rgba(0,0,0,.35)}
-#estudio{height:var(--vh,100svh);display:flex;flex-direction:column;padding:calc(84px + env(safe-area-inset-top)) var(--sx) calc(20px + env(safe-area-inset-bottom))}
+#inicio .since{position:absolute;right:var(--sx);top:calc(var(--vh,100svh) - 80px);z-index:2;color:var(--lt);text-align:right;line-height:1.6;font-size:10px;text-shadow:0 1px 10px rgba(0,0,0,.35)}
+#estudio{height:var(--vh,100svh);height:var(--lvh,100lvh);display:flex;flex-direction:column;padding:calc(84px + env(safe-area-inset-top)) var(--sx) 16px}
 #estudio h2{font-size:clamp(40px,12.2vw,60px);flex:none}
 #estudio p{margin:14px 0 14px;font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:1.6;color:#2e2d2b;flex:none}
 #estudio .btn{align-self:flex-start;flex:none}
-#estudio .ph2{position:relative;margin:16px calc(-1 * var(--sx)) 0;flex:1 1 0;min-height:180px;overflow:hidden}
+#estudio .ph2{position:relative;margin:16px calc(-1 * var(--sx)) 0;flex:1 1 0;min-height:220px;overflow:hidden}
 #estudio .ph2 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
 #estudio .cap{margin-top:8px;font-size:10px;color:#2e2d2b;opacity:.8;flex:none}
 #projetos{padding:84px var(--sx) 30px}
@@ -135,7 +135,7 @@ body.lock{overflow:hidden}
 </header>
 <main>
 <section id="inicio">
-  <div class="ph"><img class="qimg" id="heroImg" src="./mobile/m-capa.jpg?v=20261129m5" alt="" data-alt="aHero" decoding="async"></div>
+  <div class="ph"><img class="qimg" id="heroImg" src="./mobile/m-capa.jpg?v=20261129m6" alt="" data-alt="aHero" decoding="async"></div>
   <div class="tx" data-fade>
     <h1 class="big"><span class="qa d1" style="display:block" data-t="h1a">O futuro,</span><span class="qa d2" style="display:block" data-t="h1b">revelado</span><span class="qa d3" style="display:block" data-t="h1c">em cada</span><span class="qa d4" style="display:block" data-t="h1d">detalhe.</span></h1>
     <p class="sub qa d4" data-t="subS">Imagens de arquitetura com o rigor da fotografia e a emoção do cinema.</p>
@@ -147,7 +147,7 @@ body.lock{overflow:hidden}
   <h2 class="big" data-fade><span class="qa d1" style="display:block" data-t="h2a">Cada imagem,</span><span class="qa d2" style="display:block" data-t="h2b">uma história.</span></h2>
   <p class="qa d3" data-t="est">Antes da primeira pedra, existe uma atmosfera a ser revelada. César Miguel fundou a QeZar 3D Studio para traduzir projetos em espaços que já parecem habitados, onde a luz, a matéria e o silêncio são pensados com a mesma precisão da arquitetura.</p>
   <a href="#projetos" class="btn qa d4" data-t="ver">Ver projetos</a>
-  <div class="ph2 qa d4"><img src="./mobile/m-estudio.jpg?v=20261129m5" alt="" data-alt="aEst" loading="lazy" decoding="async"></div>
+  <div class="ph2 qa d4"><img src="./mobile/m-estudio.jpg?v=20261129m6" alt="" data-alt="aEst" loading="lazy" decoding="async"></div>
   <div class="cap lbl qa d5" data-t="cap">César Miguel — Fundador e diretor de arte</div>
 </section>
 <section id="projetos">
@@ -202,7 +202,7 @@ body.lock{overflow:hidden}
 </div>
 <script>
 (function(){
-var V='20261129m5';
+var V='20261129m6';
 var D={"proj-1": {"name": "Aram 105", "pt": "A integração entre estar e jantar combina a nobreza da madeira, a leveza das formas orgânicas e a presença marcante do cobogó, que adiciona textura e permeabilidade visual ao ambiente. A luz natural valoriza a paleta neutra e os materiais, criando uma atmosfera sofisticada, acolhedora e atemporal.", "en": "Living and dining flow together, pairing the richness of wood with the lightness of organic forms and the bold presence of the cobogó screen, which brings texture and visual permeability to the space. Natural light draws out the neutral palette and materials, creating an atmosphere that is refined, warm and timeless.", "es": "La integración entre sala y comedor combina la nobleza de la madera, la ligereza de las formas orgánicas y la presencia rotunda de la celosía cerámica, que aporta textura y permeabilidad visual al espacio. La luz natural realza la paleta neutra y los materiales, creando una atmósfera sofisticada, acogedora y atemporal."}, "proj-2": {"name": "Ondera", "pt": "Torre residencial à beira da Baía de Biscayne, em Miami, com referência ao Aston Martin Residences. A silhueta esbelta se curva suavemente até o topo, e os balcões contínuos em branco desenham linhas de luz e sombra ao longo de toda a fachada. Vista do mar, da rua ou do céu, a Ondera assume presença escultórica no skyline e une arquitetura, paisagem tropical e a vida à beira d’água.", "en": "A residential tower on Biscayne Bay, Miami, referencing the Aston Martin Residences. Its slender silhouette curves gently toward the top, while continuous white balconies trace lines of light and shadow across the entire façade. Seen from the water, the street or the sky, Ondera takes on a sculptural presence on the skyline, bringing together architecture, tropical landscape and waterfront living.", "es": "Torre residencial frente a la Bahía de Biscayne, en Miami, con referencia al Aston Martin Residences. Su silueta esbelta se curva suavemente hasta la cima, y los balcones continuos en blanco dibujan líneas de luz y sombra a lo largo de toda la fachada. Vista desde el mar, la calle o el cielo, Ondera adquiere una presencia escultórica en el skyline y une arquitectura, paisaje tropical y la vida frente al agua."}, "proj-3": {"name": "Euclydes 202", "pt": "Estar, jantar e cozinha se integram em um único gesto: marcenaria em madeira natural, couro caramelo e tons de areia compõem um apartamento de convívio fluido. Os pendentes em fibra natural marcam o eixo da mesa, enquanto a luz filtrada pelas cortinas e a iluminação embutida revelam cada textura, criando uma atmosfera acolhedora, contemporânea e atemporal.", "en": "Living, dining and kitchen come together in a single gesture: natural wood joinery, caramel leather and sand tones shape an apartment made for easy, flowing living. Natural-fiber pendants mark the axis of the table, while light filtered through sheer curtains and recessed lighting reveal every texture, creating an atmosphere that is warm, contemporary and timeless.", "es": "Sala, comedor y cocina se integran en un solo gesto: carpintería en madera natural, cuero caramelo y tonos arena componen un departamento de convivencia fluida. Las lámparas de fibra natural marcan el eje de la mesa, mientras la luz filtrada por las cortinas y la iluminación empotrada revelan cada textura, creando una atmósfera acogedora, contemporánea y atemporal."}, "proj-4": {"name": "Willenn & Enverlen", "pt": "Duas torres curvas no coração de Las Vegas, com referência ao Encore Las Vegas. Willenn e Enverlen se erguem lado a lado como lâminas de vidro escuro, contornadas por frisos de luz que desenham cada pavimento contra o céu noturno. Do alto, da rua ou da borda da piscina infinita, o conjunto transforma a noite do deserto em cenário: uma arquitetura de presença marcante, feita para ser vista e vivida depois que o sol se põe.", "en": "Two curved towers in the heart of Las Vegas, referencing Encore Las Vegas. Willenn and Enverlen rise side by side like blades of dark glass, outlined by bands of light that trace every floor against the night sky. From above, from the street or from the edge of the infinity pool, the ensemble turns the desert night into a stage: architecture with a striking presence, made to be seen and lived after the sun goes down.", "es": "Dos torres curvas en el corazón de Las Vegas, con referencia al Encore Las Vegas. Willenn y Enverlen se elevan lado a lado como láminas de vidrio oscuro, contorneadas por franjas de luz que dibujan cada piso contra el cielo nocturno. Desde lo alto, desde la calle o desde el borde de la piscina infinita, el conjunto convierte la noche del desierto en escenario: una arquitectura de presencia contundente, hecha para ser vista y vivida después de que se pone el sol."}};
 var P=[
  {id:'proj-3',cover:'web-p3-capa.jpg',g:[['web-p3-1.jpg','w'],['web-p3-2.jpg','w'],['web-p3-3.jpg',''],['web-p3-4.jpg',''],['web-p3-5.jpg','w']]},
@@ -269,7 +269,7 @@ function replay(t){t.classList.remove('on');void t.offsetHeight;setTimeout(funct
 try{var sl=localStorage.getItem('qzLang');if(sl&&T[sl])lang=sl}catch(_){}
 apply();hc();
 window.scrollTo(0,0);window.addEventListener('load',function(){window.scrollTo(0,0)});
-function setVh(){document.documentElement.style.setProperty('--vh',window.innerHeight+'px')}setVh();
+function setVh(){var de=document.documentElement;de.style.setProperty('--vh',window.innerHeight+'px');var t=document.createElement('div');t.style.cssText='position:fixed;top:0;height:100lvh;width:0;visibility:hidden';document.body.appendChild(t);var l=t.offsetHeight;t.remove();de.style.setProperty('--lvh',Math.max(l,window.innerHeight)+'px')}setVh();
 var lw=innerWidth;window.addEventListener('resize',function(){if(innerWidth!==lw){lw=innerWidth;setVh()}});
 var hi=$('heroImg'),tk=false;function onS(){if(tk)return;tk=true;requestAnimationFrame(function(){tk=false;var vh=innerHeight,y=scrollY,k=Math.min(1,y/vh);hi.style.transform=hi.parentNode.parentNode.classList.contains('on')&&k>0?'scale('+(1+k*.08).toFixed(4)+')':'';
  [].forEach.call(document.querySelectorAll('[data-fade]'),function(f){var r=f.getBoundingClientRect();var o=Math.max(0,Math.min(1,(r.bottom-64)/(r.height*.9)));f.style.opacity=o.toFixed(3)});
