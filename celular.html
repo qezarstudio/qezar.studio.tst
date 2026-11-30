@@ -5,14 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>QeZar 3D Studio</title>
 <meta name="description" content="Imagens de arquitetura com o rigor da fotografia e a emoção do cinema.">
-<meta name="theme-color" content="#0a0a0a">
+<meta name="theme-color" content="#1a1a1a" id="tc">
 <script>try{if(Math.min(screen.width,screen.height)>=760){location.replace('./');}else{history.replaceState(null,'',location.pathname.replace(/celular\.html$/,''));}history.scrollRestoration='manual'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{--dk:#0a0a0a;--lt:#f2f1ee;--lg:#eeeeec;--sx:20px}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--lg);color:var(--dk);-webkit-text-size-adjust:100%}
+html{background:#1a1a1a;transition:background-color .3s}
+html.lt{background:var(--lg)}
+body{background:var(--lg)}
+html,body{margin:0;color:var(--dk);-webkit-text-size-adjust:100%}
 body{font-family:'Archivo',Helvetica,sans-serif;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
@@ -41,7 +44,7 @@ img{display:block;max-width:100%}
 .burger{width:44px;height:44px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px}
 .burger i{display:block;width:22px;height:1.5px;background:currentColor}
 section{position:relative}
-#inicio{height:var(--vh,100svh);min-height:560px;overflow:hidden;padding:96px var(--sx) 0}
+#inicio{height:var(--lvh,100lvh);min-height:560px;overflow:hidden;padding:96px var(--sx) 0}
 #inicio .ph{position:absolute;inset:0;overflow:hidden}
 #inicio .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;transform-origin:50% 40%}
 #inicio .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.62) 0%,rgba(10,10,10,.42) 50%,rgba(10,10,10,.12) 70%,rgba(10,10,10,.55) 100%)}
@@ -50,13 +53,16 @@ section{position:relative}
 #inicio .sub{margin:18px 0 0;max-width:260px;font-family:'IBM Plex Mono',monospace;font-size:11px;line-height:1.55;letter-spacing:.04em;text-transform:uppercase;color:#e4e2dd}
 #inicio .btn{margin-top:20px;color:var(--lt);text-shadow:none}
 #inicio .since{position:absolute;right:var(--sx);top:calc(var(--vh,100svh) - 80px);z-index:2;color:var(--lt);text-align:right;line-height:1.6;font-size:10px;text-shadow:0 1px 10px rgba(0,0,0,.35)}
-#estudio{height:var(--vh,100svh);height:var(--lvh,100lvh);display:flex;flex-direction:column;padding:calc(84px + env(safe-area-inset-top)) var(--sx) 16px}
-#estudio h2{font-size:clamp(40px,12.2vw,60px);flex:none}
-#estudio p{margin:14px 0 14px;font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:1.6;color:#2e2d2b;flex:none}
-#estudio .btn{align-self:flex-start;flex:none}
-#estudio .ph2{position:relative;margin:16px calc(-1 * var(--sx)) 0;flex:1 1 0;min-height:220px;overflow:hidden}
-#estudio .ph2 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
-#estudio .cap{margin-top:8px;font-size:10px;color:#2e2d2b;opacity:.8;flex:none}
+#estudio{position:relative;overflow:hidden;padding:0 var(--sx) 22px;min-height:var(--lvh,100lvh)}
+#estudio .ph2{position:absolute;left:0;right:0;top:0;height:calc(100vw * 1.7917);overflow:hidden}
+#estudio .ph2 img{width:100%;height:100%;object-fit:cover;object-position:50% 0;transform-origin:50% 30%}
+#estudio .ph2::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(238,238,236,.45) 0%,rgba(238,238,236,0) 18%,rgba(238,238,236,0) 60%,rgba(238,238,236,.75) 76%,rgba(238,238,236,.96) 88%,#eeeeec 100%)}
+#estudio .et{position:relative;z-index:2;padding-top:calc(84px + env(safe-area-inset-top))}
+#estudio h2{font-size:clamp(38px,10.8vw,50px)}
+#estudio .eb{position:relative;z-index:2;margin-top:calc(100vw * 1.43 - 156px)}
+#estudio p{margin:0 0 14px;font-family:'IBM Plex Mono',monospace;font-size:11.5px;line-height:1.58;color:#2e2d2b}
+#estudio .row{display:flex;justify-content:space-between;align-items:flex-end;gap:14px}
+#estudio .cap{font-size:9.5px;line-height:1.5;color:#2e2d2b;opacity:.85;text-align:right}
 #projetos{padding:84px var(--sx) 30px}
 .card{display:block;width:100%;text-align:left;margin:0 0 30px}
 .card .im{aspect-ratio:16/10;overflow:hidden;background:#d9d8d4}
@@ -102,8 +108,10 @@ footer .top{display:flex;width:100%;height:52px;margin-top:26px}
 .gal img{width:100%;height:auto;background:#d9d8d4}
 .gal .w{grid-column:span 2}
 .det .nx{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:28px;padding-top:18px;border-top:1px solid rgba(10,10,10,.14);min-height:44px;text-align:left}
-.lb{position:fixed;inset:0;z-index:70;background:rgba(10,10,10,.6);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);display:none;align-items:center;justify-content:center;padding:64px 8px}
-.lb.open{display:flex}
+.lb{position:fixed;inset:0;z-index:70;color:#f2f1ee;background:rgba(10,10,10,.6);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);display:flex;visibility:hidden;opacity:0;transition:opacity .35s ease,visibility .35s;align-items:center;justify-content:center;padding:64px 8px}
+.lb.open{visibility:visible;opacity:1}
+.lb img{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.lb:not(.open) img{transform:scale(.96)}
 .lb img{max-width:100%;max-height:100%;object-fit:contain}
 @keyframes lbR{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:none}}
 @keyframes lbL{from{opacity:0;transform:translateX(-36px)}to{opacity:1;transform:none}}
@@ -135,7 +143,7 @@ body.lock{overflow:hidden}
 </header>
 <main>
 <section id="inicio">
-  <div class="ph"><img class="qimg" id="heroImg" src="./mobile/m-capa.jpg?v=20261129m6" alt="" data-alt="aHero" decoding="async"></div>
+  <div class="ph"><img class="qimg" id="heroImg" src="./mobile/m-capa.jpg?v=20261129m7" alt="" data-alt="aHero" decoding="async"></div>
   <div class="tx" data-fade>
     <h1 class="big"><span class="qa d1" style="display:block" data-t="h1a">O futuro,</span><span class="qa d2" style="display:block" data-t="h1b">revelado</span><span class="qa d3" style="display:block" data-t="h1c">em cada</span><span class="qa d4" style="display:block" data-t="h1d">detalhe.</span></h1>
     <p class="sub qa d4" data-t="subS">Imagens de arquitetura com o rigor da fotografia e a emoção do cinema.</p>
@@ -144,11 +152,12 @@ body.lock{overflow:hidden}
   <div class="since lbl qa d5"><span data-t="since1">Visualização 3D</span><br><span data-t="since2">fotorrealista</span><br><span data-t="since3">desde 2021</span></div>
 </section>
 <section id="estudio">
-  <h2 class="big" data-fade><span class="qa d1" style="display:block" data-t="h2a">Cada imagem,</span><span class="qa d2" style="display:block" data-t="h2b">uma história.</span></h2>
-  <p class="qa d3" data-t="est">Antes da primeira pedra, existe uma atmosfera a ser revelada. César Miguel fundou a QeZar 3D Studio para traduzir projetos em espaços que já parecem habitados, onde a luz, a matéria e o silêncio são pensados com a mesma precisão da arquitetura.</p>
-  <a href="#projetos" class="btn qa d4" data-t="ver">Ver projetos</a>
-  <div class="ph2 qa d4"><img src="./mobile/m-estudio.jpg?v=20261129m6" alt="" data-alt="aEst" loading="lazy" decoding="async"></div>
-  <div class="cap lbl qa d5" data-t="cap">César Miguel — Fundador e diretor de arte</div>
+  <div class="ph2"><img class="qimg" id="estImg" src="./mobile/m-estudio2.jpg?v=20261129m7" alt="" data-alt="aEst" loading="lazy" decoding="async"></div>
+  <div class="et"><h2 class="big" data-fade><span class="qa d1" style="display:block" data-t="h2a">Cada imagem,</span><span class="qa d2" style="display:block" data-t="h2b">uma história.</span></h2></div>
+  <div class="eb">
+    <p class="qa d3" data-t="est">Antes da primeira pedra, existe uma atmosfera a ser revelada. César Miguel fundou a QeZar 3D Studio para traduzir projetos em espaços que já parecem habitados, onde a luz, a matéria e o silêncio são pensados com a mesma precisão da arquitetura.</p>
+    <div class="row"><a href="#projetos" class="btn qa d4" data-t="ver">Ver projetos</a><div class="cap lbl qa d5" data-t="cap">César Miguel — Fundador e diretor de arte</div></div>
+  </div>
 </section>
 <section id="projetos">
   <div id="cards"></div>
@@ -202,7 +211,7 @@ body.lock{overflow:hidden}
 </div>
 <script>
 (function(){
-var V='20261129m6';
+var V='20261129m7';
 var D={"proj-1": {"name": "Aram 105", "pt": "A integração entre estar e jantar combina a nobreza da madeira, a leveza das formas orgânicas e a presença marcante do cobogó, que adiciona textura e permeabilidade visual ao ambiente. A luz natural valoriza a paleta neutra e os materiais, criando uma atmosfera sofisticada, acolhedora e atemporal.", "en": "Living and dining flow together, pairing the richness of wood with the lightness of organic forms and the bold presence of the cobogó screen, which brings texture and visual permeability to the space. Natural light draws out the neutral palette and materials, creating an atmosphere that is refined, warm and timeless.", "es": "La integración entre sala y comedor combina la nobleza de la madera, la ligereza de las formas orgánicas y la presencia rotunda de la celosía cerámica, que aporta textura y permeabilidad visual al espacio. La luz natural realza la paleta neutra y los materiales, creando una atmósfera sofisticada, acogedora y atemporal."}, "proj-2": {"name": "Ondera", "pt": "Torre residencial à beira da Baía de Biscayne, em Miami, com referência ao Aston Martin Residences. A silhueta esbelta se curva suavemente até o topo, e os balcões contínuos em branco desenham linhas de luz e sombra ao longo de toda a fachada. Vista do mar, da rua ou do céu, a Ondera assume presença escultórica no skyline e une arquitetura, paisagem tropical e a vida à beira d’água.", "en": "A residential tower on Biscayne Bay, Miami, referencing the Aston Martin Residences. Its slender silhouette curves gently toward the top, while continuous white balconies trace lines of light and shadow across the entire façade. Seen from the water, the street or the sky, Ondera takes on a sculptural presence on the skyline, bringing together architecture, tropical landscape and waterfront living.", "es": "Torre residencial frente a la Bahía de Biscayne, en Miami, con referencia al Aston Martin Residences. Su silueta esbelta se curva suavemente hasta la cima, y los balcones continuos en blanco dibujan líneas de luz y sombra a lo largo de toda la fachada. Vista desde el mar, la calle o el cielo, Ondera adquiere una presencia escultórica en el skyline y une arquitectura, paisaje tropical y la vida frente al agua."}, "proj-3": {"name": "Euclydes 202", "pt": "Estar, jantar e cozinha se integram em um único gesto: marcenaria em madeira natural, couro caramelo e tons de areia compõem um apartamento de convívio fluido. Os pendentes em fibra natural marcam o eixo da mesa, enquanto a luz filtrada pelas cortinas e a iluminação embutida revelam cada textura, criando uma atmosfera acolhedora, contemporânea e atemporal.", "en": "Living, dining and kitchen come together in a single gesture: natural wood joinery, caramel leather and sand tones shape an apartment made for easy, flowing living. Natural-fiber pendants mark the axis of the table, while light filtered through sheer curtains and recessed lighting reveal every texture, creating an atmosphere that is warm, contemporary and timeless.", "es": "Sala, comedor y cocina se integran en un solo gesto: carpintería en madera natural, cuero caramelo y tonos arena componen un departamento de convivencia fluida. Las lámparas de fibra natural marcan el eje de la mesa, mientras la luz filtrada por las cortinas y la iluminación empotrada revelan cada textura, creando una atmósfera acogedora, contemporánea y atemporal."}, "proj-4": {"name": "Willenn & Enverlen", "pt": "Duas torres curvas no coração de Las Vegas, com referência ao Encore Las Vegas. Willenn e Enverlen se erguem lado a lado como lâminas de vidro escuro, contornadas por frisos de luz que desenham cada pavimento contra o céu noturno. Do alto, da rua ou da borda da piscina infinita, o conjunto transforma a noite do deserto em cenário: uma arquitetura de presença marcante, feita para ser vista e vivida depois que o sol se põe.", "en": "Two curved towers in the heart of Las Vegas, referencing Encore Las Vegas. Willenn and Enverlen rise side by side like blades of dark glass, outlined by bands of light that trace every floor against the night sky. From above, from the street or from the edge of the infinity pool, the ensemble turns the desert night into a stage: architecture with a striking presence, made to be seen and lived after the sun goes down.", "es": "Dos torres curvas en el corazón de Las Vegas, con referencia al Encore Las Vegas. Willenn y Enverlen se elevan lado a lado como láminas de vidrio oscuro, contorneadas por franjas de luz que dibujan cada piso contra el cielo nocturno. Desde lo alto, desde la calle o desde el borde de la piscina infinita, el conjunto convierte la noche del desierto en escenario: una arquitectura de presencia contundente, hecha para ser vista y vivida después de que se pone el sol."}};
 var P=[
  {id:'proj-3',cover:'web-p3-capa.jpg',g:[['web-p3-1.jpg','w'],['web-p3-2.jpg','w'],['web-p3-3.jpg',''],['web-p3-4.jpg',''],['web-p3-5.jpg','w']]},
@@ -242,6 +251,8 @@ document.addEventListener('click',function(e){if(!langBox.contains(e.target))lan
 function lock(on){document.body.classList.toggle('lock',on)}
 $('openMenu').addEventListener('click',function(){$('menu').classList.add('open');lock(true)});
 $('closeMenu').addEventListener('click',function(){$('menu').classList.remove('open');lock(false)});
+(function(){var m=$('menu'),sx=null,sy=0;m.addEventListener('touchstart',function(e){if(e.touches.length!==1){sx=null;return}sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+m.addEventListener('touchend',function(e){if(sx==null)return;var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>60||Math.abs(dy)>80){m.classList.remove('open');lock(false)}},{passive:true});})();
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();var id=a.getAttribute('href').slice(1),t=$(id);$('menu').classList.remove('open');lock(false);if(id==='estudio'&&t)replay(t);setTimeout(function(){if(t&&id!=='inicio')window.scrollTo({top:t.getBoundingClientRect().top+scrollY,behavior:'smooth'});else window.scrollTo({top:0,behavior:'smooth'})},40)});
 function fillDet(){var p=P[cur],nm=D[p.id].name;$('detT').textContent=nm;$('detD').textContent=desc(p);
  $('detG').innerHTML=p.g.map(function(g,k){return '<img class="'+g[1]+'" src="'+src(g[0])+'" alt="'+nm+' — '+L('img')+' '+(k+1)+'" loading="lazy" decoding="async" data-k="'+k+'">'}).join('');
@@ -255,8 +266,9 @@ $('detG').addEventListener('click',function(e){var im=e.target.closest('img');if
 $('closeLb').addEventListener('click',function(e){e.stopPropagation();$('lb').classList.remove('open')});
 $('lbPrev').addEventListener('click',function(e){e.stopPropagation();lbStep(-1)});
 $('lbNext').addEventListener('click',function(e){e.stopPropagation();lbStep(1)});
-var tx=null;$('lb').addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
-$('lb').addEventListener('touchend',function(e){if(tx==null)return;var dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>40)lbStep(dx<0?1:-1)});
+var tx=null,ty=0,multi=false;function zoomed(){return window.visualViewport&&visualViewport.scale>1.02}
+$('lb').addEventListener('touchstart',function(e){if(e.touches.length>1){multi=true;tx=null;return}if(!e.touches.length)return;multi=false;tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+$('lb').addEventListener('touchend',function(e){if(tx==null||multi||zoomed()||e.touches.length){tx=null;return}var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.4)lbStep(dx<0?1:-1)});
 $('lb').addEventListener('click',function(e){if(e.target===this)this.classList.remove('open')});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){if($('lb').classList.contains('open'))$('lb').classList.remove('open');else{$('det').classList.remove('open');$('menu').classList.remove('open');lock(false)}}});
 var hdr=$('hdr');function hc(){hdr.classList.toggle('ov',$('inicio').getBoundingClientRect().bottom>60)}
@@ -275,6 +287,8 @@ var hi=$('heroImg'),tk=false;function onS(){if(tk)return;tk=true;requestAnimatio
  [].forEach.call(document.querySelectorAll('[data-fade]'),function(f){var r=f.getBoundingClientRect();var o=Math.max(0,Math.min(1,(r.bottom-64)/(r.height*.9)));f.style.opacity=o.toFixed(3)});
  [].forEach.call(document.querySelectorAll('#estudio,#contato'),function(s){var r=s.getBoundingClientRect();var e=Math.max(0,Math.min(1,-r.top/vh));s.style.setProperty('--fy',(-e*60).toFixed(1)+'px');});});}
 window.addEventListener('scroll',onS,{passive:true});
+var tcM=$('tc');function bars(){var dark=$('menu').classList.contains('open')||$('lb').classList.contains('open')||$('inicio').getBoundingClientRect().bottom>innerHeight*.5;var c=dark?'#1a1a1a':'#eeeeec';if(tcM.content!==c)tcM.content=c;document.documentElement.classList.toggle('lt',!dark)}
+window.addEventListener('scroll',bars,{passive:true});setInterval(bars,400);
 requestAnimationFrame(function(){requestAnimationFrame(function(){$('inicio').classList.add('on')})});
 setTimeout(function(){hi.style.transition='none';onS()},2700);
 })();
